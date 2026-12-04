@@ -1,8 +1,8 @@
 # 리안마케팅 (Lian Marketing) — 병원 전문 콘텐츠 마케팅
-# 현재 주소: https://lianblogmarketing-dotcom.github.io/ (GitHub Pages)
+# 현재 주소: https://lianblogmarketing-dotcom.github.io/lianblogmarketing-dot-com.github.io/ (GitHub Pages)
 # lianmarketing.com 도메인 연결 후 이 주소로 바꿔 주세요.
 
 User-agent: *
 Allow: /
 
-Sitemap: https://lianblogmarketing-dotcom.github.io/sitemap.xml
+Sitemap: https://lianblogmarketing-dotcom.github.io/lianblogmarketing-dot-com.github.io/sitemap.xml

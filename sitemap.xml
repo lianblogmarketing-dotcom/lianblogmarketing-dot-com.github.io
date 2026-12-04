@@ -1,10 +1,10 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!-- 리안마케팅 (Lian Marketing) 사이트맵
-     현재 주소: https://lianblogmarketing-dotcom.github.io/ (GitHub Pages)
+     현재 주소: https://lianblogmarketing-dotcom.github.io/lianblogmarketing-dot-com.github.io/ (GitHub Pages)
      lianmarketing.com 도메인 연결 후 이 주소로 바꿔 주세요. -->
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
-    <loc>https://lianblogmarketing-dotcom.github.io/</loc>
+    <loc>https://lianblogmarketing-dotcom.github.io/lianblogmarketing-dot-com.github.io/</loc>
     <lastmod>2026-12-04</lastmod>
     <changefreq>monthly</changefreq>
     <priority>1.0</priority>
