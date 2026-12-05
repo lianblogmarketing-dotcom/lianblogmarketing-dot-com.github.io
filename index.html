@@ -871,6 +871,19 @@ button{font-family:inherit;}
   height:4px;
   background:linear-gradient(90deg,var(--accent) 0%,rgba(125,99,181,.28) 55%,rgba(125,99,181,0) 100%);
 }
+.ceo-photo{
+  display:block;
+  width:100%;
+  aspect-ratio:4 / 3;
+  height:auto;
+  object-fit:cover;
+  object-position:50% 5%;
+  border-radius:16px;
+  border:1px solid var(--lav-line);
+  background:var(--lav-soft);
+  margin:0 0 20px;
+  box-shadow:0 18px 38px -30px rgba(36,25,53,.6);
+}
 .ceo-head{
   display:flex;
   align-items:center;
@@ -2155,6 +2168,7 @@ button{font-family:inherit;}
         </div>
 
         <article class="ceo-card reveal" aria-labelledby="ceoName">
+          <img class="ceo-photo" src="ceo-profile.jpg" width="800" height="1067" alt="리안마케팅 박선신 대표 병원성장 큐레이터" loading="lazy" decoding="async">
           <div class="ceo-head">
             <span class="ceo-mono" aria-hidden="true">박</span>
             <div>
