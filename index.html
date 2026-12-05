@@ -2945,6 +2945,14 @@ button{font-family:inherit;}
       else a.removeAttribute('aria-current');
     });
 
+    /* 모바일 탭 바는 옆으로 밀리는 구조라, 선택된 탭이 보이도록 가로 위치만 맞춰 준다. */
+    if (window.innerWidth < 860) {
+      var activeLink = document.querySelector('.nav a.is-active');
+      if (activeLink && activeLink.scrollIntoView) {
+        activeLink.scrollIntoView({ block: 'nearest', inline: 'center' });
+      }
+    }
+
     revealView(name);
     if (!scrollToTarget(hash)) scrollPageTop();
     return name;
