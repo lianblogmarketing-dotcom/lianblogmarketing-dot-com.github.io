@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 180" role="img" aria-label="리안마케팅">
+  <title>리안마케팅</title>
+  <rect width="180" height="180" rx="42" fill="#1A1448"/>
+  <g transform="translate(32.3 9.2) scale(.9)">
+    <path fill="#fff" fill-rule="evenodd" d="M41.9 68.3A30 30 0 1 1 58 75.7L58 80.7A10 10 0 1 0 58 100.3L58 105.7A30 30 0 1 1 45.7 113.9A25.85 25.85 0 0 1 41.9 68.3ZM49 46a13 13 0 1 1 26 0a13 13 0 1 1-26 0ZM55 134a13 13 0 1 1 26 0a13 13 0 1 1-26 0Z"/>
+  </g>
+</svg>
