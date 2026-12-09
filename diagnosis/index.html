@@ -418,6 +418,18 @@ button{font-family:inherit;}
 }
 .modal-box{max-height:calc(100vh - 40px);overflow-y:auto;outline:none;}
 .modal-sum div.msg{align-items:flex-start;}
+
+/* ---------- 접수 상태(전송 중·성공·실패) ---------- */
+.btn[disabled]{cursor:progress;opacity:.72;transform:none!important;box-shadow:none;}
+.btn .spinner{width:15px;height:15px;border:2px solid rgba(255,255,255,.45);border-top-color:#fff;border-radius:50%;animation:lian-spin .7s linear infinite;flex:none;}
+@keyframes lian-spin{to{transform:rotate(360deg);}}
+.form-status:empty{display:none;}
+.form-status{margin-top:10px;font-size:12px;color:var(--ink-3);text-align:center;line-height:1.6;}
+#done-modal[data-state="fail"] .modal-ic{background:#FDF2F1;border-color:#F4D7D3;color:#B4453C;}
+#done-modal[data-state="fail"] .ic-ok{display:none;}
+#done-modal[data-state="ok"] .ic-fail{display:none;}
+.modal-actions[hidden],.modal-hint[hidden]{display:none!important;}
+[name="_honey"]{position:absolute!important;left:-9999px!important;top:auto!important;width:1px!important;height:1px!important;opacity:0!important;pointer-events:none;}
 .modal-sum div.msg span:last-child{font-weight:500;max-width:66%;white-space:pre-wrap;}
 .modal-actions{display:grid;gap:9px;margin-top:20px;}
 .modal-actions .btn{margin-top:0;}
@@ -835,11 +847,15 @@ button{font-family:inherit;}
             </label>
             <span class="err" id="e-consent" style="margin-top:6px;">동의해 주셔야 신청이 접수됩니다.</span>
 
+            <!-- 봇이 채우는 함정 필드(사람에게는 보이지 않습니다) -->
+            <input type="text" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true">
+
             <button class="btn btn--primary btn--block" type="submit">
               무료 진단 신청하기
               <svg width="17" height="17" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
             </button>
-            <p class="form-note">작성하신 내용은 다음 화면에서 <b>메일로 바로 보내실 수 있습니다.</b> 급하시면 010-6272-5426 으로 연락 주세요.</p>
+            <p class="form-status" id="form-status" role="status" aria-live="polite"></p>
+            <p class="form-note">작성 후 제출하시면 바로 접수됩니다. 급하시면 010-6272-5426 으로 연락 주세요.</p>
           </form>
         </div>
 
@@ -906,22 +922,23 @@ button{font-family:inherit;}
 </footer>
 
 <!-- ================= MODAL ================= -->
-<div class="modal" id="done-modal" role="dialog" aria-modal="true" aria-labelledby="done-title" aria-describedby="done-desc" aria-hidden="true">
+<div class="modal" id="done-modal" role="dialog" aria-modal="true" aria-labelledby="done-title" aria-describedby="done-desc" aria-hidden="true" data-state="ok">
   <div class="modal-box" id="done-box" tabindex="-1">
     <div class="modal-ic" aria-hidden="true">
-      <svg width="26" height="26" viewBox="0 0 24 24" fill="none"><path d="M5 13l4 4 10-10" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <svg class="ic-ok" width="26" height="26" viewBox="0 0 24 24" fill="none"><path d="M5 13l4 4 10-10" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <svg class="ic-fail" width="26" height="26" viewBox="0 0 24 24" fill="none"><path d="M12 6.5v7.2" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/><circle cx="12" cy="17.6" r="1.5" fill="currentColor"/></svg>
     </div>
-    <h2 id="done-title">신청 내용을 확인해 주세요</h2>
-    <p id="done-desc">아래 내용으로 <b>메일을 보내 주시면 접수</b>됩니다.<br>‘메일로 보내기’를 누르면 메일 앱에 내용이 채워집니다.</p>
+    <h2 id="done-title">무료 진단 신청이 접수되었습니다</h2>
+    <p id="done-desc">확인 후 연락드리겠습니다.<br>남겨 주신 연락처로 순서대로 연락드리겠습니다.</p>
     <div class="modal-sum" id="done-sum" aria-live="polite"></div>
-    <div class="modal-actions">
+    <div class="modal-actions" id="done-fallback" hidden>
       <a class="btn btn--primary btn--block" id="done-mail" href="mailto:lianblogmarketing@gmail.com">
         메일로 보내기
         <svg width="17" height="17" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
       </a>
       <button class="btn btn--ghost btn--block" type="button" id="done-copy">내용 복사</button>
     </div>
-    <p class="modal-hint" id="done-hint" aria-live="polite">메일 앱이 열리지 않으면 ‘내용 복사’로 문자·카톡에 붙여 넣어 보내 주세요.</p>
+    <p class="modal-hint" id="done-hint" aria-live="polite" hidden>메일 앱이 열리지 않으면 ‘내용 복사’로 문자·카톡에 붙여 넣어 보내 주세요.</p>
     <button class="modal-close" type="button" id="done-close">닫기</button>
   </div>
 </div>
@@ -946,9 +963,21 @@ button{font-family:inherit;}
   var mailLink = document.getElementById('done-mail');
   var copyBtn = document.getElementById('done-copy');
   var closeBtn = document.getElementById('done-close');
+  var titleEl = document.getElementById('done-title');
+  var descEl = document.getElementById('done-desc');
+  var fallbackEl = document.getElementById('done-fallback');
+  var hintEl = document.getElementById('done-hint');
+  var submitBtn = form.querySelector('button[type="submit"]');
+  var submitBtnHTML = submitBtn.innerHTML;
+  var statusEl = document.getElementById('form-status');
   var lastFocus = null;
   var MAIL_TO = 'lianblogmarketing@gmail.com';
   var lastInquiryText = '';
+  var isSending = false;
+
+  /* 접수 메일을 받는 주소 (FormSubmit AJAX 엔드포인트) */
+  var ENDPOINT = 'https://formsubmit.co/ajax/lianblogmarketing@gmail.com';
+  var SEND_TIMEOUT_MS = 15000;
 
   var rules = [
     { id: 'f-hospital', err: 'e-hospital', test: function (v) { return v.trim().length > 0; } },
@@ -978,7 +1007,20 @@ button{font-family:inherit;}
     }
   });
 
-  function showModal() {
+  function showModal(state) {
+    var ok = state !== 'fail';
+    modal.setAttribute('data-state', ok ? 'ok' : 'fail');
+    if (ok) {
+      titleEl.textContent = '무료 진단 신청이 접수되었습니다';
+      descEl.innerHTML = '확인 후 연락드리겠습니다.<br>남겨 주신 연락처로 순서대로 연락드리겠습니다.';
+      fallbackEl.hidden = true;
+      hintEl.hidden = true;
+    } else {
+      titleEl.textContent = '전송이 되지 않았습니다';
+      descEl.innerHTML = '잠시 후 다시 시도하시거나, 아래 버튼으로 <b>메일·문자로 보내</b> 주세요.<br>작성하신 내용은 그대로 두었습니다.';
+      fallbackEl.hidden = false;
+      hintEl.hidden = false;
+    }
     lastFocus = document.activeElement;
     modal.classList.add('is-open');
     modal.setAttribute('aria-hidden', 'false');
@@ -1069,8 +1111,63 @@ button{font-family:inherit;}
     }
   }
 
+  /* ---------- 전송 ---------- */
+  function setSending(on) {
+    isSending = on;
+    submitBtn.disabled = on;
+    if (on) {
+      submitBtn.innerHTML = '<span class="spinner" aria-hidden="true"></span>전송 중...';
+      statusEl.textContent = '신청서를 보내는 중입니다. 잠시만 기다려 주세요.';
+    } else {
+      submitBtn.innerHTML = submitBtnHTML;
+      statusEl.textContent = '';
+    }
+  }
+
+  function buildPayload(d) {
+    var payload = {
+      _subject: '[리안마케팅 무료 진단 신청] ' + d.hospital,
+      _template: 'table',
+      _captcha: 'false',
+      _honey: '',
+      '병원명': d.hospital,
+      '담당자 성함': d.name,
+      '연락처': d.phone
+    };
+    if (d.dept) { payload['진료과목'] = d.dept; }
+    if (d.concern) { payload['가장 답답한 점'] = d.concern; }
+    if (d.message) { payload['하고 싶은 말씀'] = d.message; }
+    payload['개인정보 수집·이용 동의'] = '동의함';
+    payload['접수 경로'] = 'lianmarketing.com/diagnosis/';
+    return payload;
+  }
+
+  function sendInquiry(d) {
+    var ctrl = (typeof AbortController !== 'undefined') ? new AbortController() : null;
+    var timer = ctrl ? window.setTimeout(function () { ctrl.abort(); }, SEND_TIMEOUT_MS) : null;
+    var opts = {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+      body: JSON.stringify(buildPayload(d))
+    };
+    if (ctrl) { opts.signal = ctrl.signal; }
+
+    return fetch(ENDPOINT, opts).then(function (res) {
+      if (timer) { window.clearTimeout(timer); }
+      if (!res.ok) { throw new Error('HTTP ' + res.status); }
+      return res.json();
+    }).then(function (json) {
+      if (!json || String(json.success) !== 'true') { throw new Error('전송이 확인되지 않았습니다.'); }
+      return true;
+    }, function (err) {
+      if (timer) { window.clearTimeout(timer); }
+      throw err;
+    });
+  }
+
   form.addEventListener('submit', function (e) {
     e.preventDefault();
+    if (isSending) { return; }
     var firstBad = null;
 
     rules.forEach(function (r) {
@@ -1096,14 +1193,24 @@ button{font-family:inherit;}
 
     if (firstBad) { firstBad.focus(); return; }
 
+    var honey = form.querySelector('[name="_honey"]');
+    if (honey && honey.value) { form.reset(); showModal('ok'); return; }
+
     var data = readInquiry();
     renderSummary(data);
     lastInquiryText = inquiryPlainText(data);
     mailLink.href = buildMailto(data);
     copyBtn.textContent = '내용 복사';
 
-    showModal();
-    form.reset();
+    setSending(true);
+    sendInquiry(data).then(function () {
+      setSending(false);
+      form.reset();
+      showModal('ok');
+    }, function () {
+      setSending(false);
+      showModal('fail');
+    });
   });
 
   copyBtn.addEventListener('click', function () {
