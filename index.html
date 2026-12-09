@@ -1940,6 +1940,139 @@ button{font-family:inherit;}
   body{background:#fff;}
   .contact-panel{background:#fff;color:#000;border:1px solid #ccc;}
 }
+
+/* ============================================================
+   서비스 카드 썸네일 4개 + 대표 소개 카드 비율.
+   기존 규칙은 건드리지 않고 덧붙이기만 한다.
+   ============================================================ */
+.svc{flex-wrap:wrap;}
+.svc-thumb{
+  flex:0 0 100%;            /* 좁은 화면(row 배치)에서는 한 줄을 다 쓴다 */
+  width:calc(100% + 44px);
+  margin:-24px -22px 2px;
+  aspect-ratio:16 / 10;
+  height:auto;
+  object-fit:cover;
+  border-radius:17px 17px 0 0;
+  border-bottom:1px solid #EFEAF7;
+  background:var(--lav-soft);
+}
+.svc--feature .svc-thumb{border-bottom-color:#E2D8F1;}
+
+/* 대표 소개 — 사진은 4:3 그대로 두고 2단 비율만 바꿔 카드(사진) 폭을 넓힌다 */
+@media (min-width:860px){
+  .about-grid{grid-template-columns:minmax(0,.88fr) minmax(0,1.12fr);}
+}
+
+@media (min-width:1080px){
+  .svc-thumb{flex:0 0 auto; margin-top:-26px;}   /* 세로 배치에서는 기준 높이가 되지 않게 */
+}
+/* ============================================================
+   사무실 사진 2장 — 진행 절차 → 작업실 넓은 사진 / 상담·문의 → 노트북 클로즈업.
+   위쪽 기존 규칙은 건드리지 않고 배치 규칙만 덧붙인다.
+   ============================================================ */
+.office-card{
+  margin:0;
+  background:var(--card);
+  border:1px solid var(--lav-line);
+  border-radius:var(--radius-lg);
+  padding:9px;
+  box-shadow:0 34px 70px -58px rgba(36,25,53,.7);
+}
+.office-frame{
+  display:block;
+  overflow:hidden;
+  border-radius:calc(var(--radius-lg) - 8px);
+  background:var(--lav-soft);
+  aspect-ratio:4 / 5;
+}
+.office-photo{
+  display:block;
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  object-position:50% 45%;
+}
+.office-cap{
+  display:flex;
+  align-items:baseline;
+  gap:9px;
+  padding:13px 5px 4px;
+  font-size:12.5px;
+  font-weight:600;
+  color:var(--ink-3);
+  letter-spacing:-0.01em;
+}
+.office-cap b{
+  font-family:var(--serif);
+  font-size:10.5px;
+  font-weight:400;
+  letter-spacing:.18em;
+  text-transform:uppercase;
+  color:var(--accent);
+}
+
+/* 진행 절차 — 단계 옆에 작업실 사진 (넓은 화면에서만 2단) */
+.steps{list-style:none;}   /* <ol> 기본 번호(1. 2. …) 제거 */
+.process-split{
+  display:grid;
+  grid-template-columns:minmax(0,1fr);
+  gap:clamp(26px,4vw,40px);
+}
+
+/* 상담·문의 — 어두운 패널 오른쪽에 노트북 사진 */
+.office-card--contact{
+  background:rgba(255,255,255,.055);
+  border-color:rgba(255,255,255,.16);
+  box-shadow:0 34px 80px -62px rgba(0,0,0,1);
+  padding:8px;
+}
+.office-card--contact .office-frame{
+  border-radius:calc(var(--radius-lg) - 7px);
+  aspect-ratio:3 / 4;
+}
+.office-card--contact .office-photo{object-position:50% 50%;}
+
+/* 한 단으로 쌓이는 폭에서는 사진이 너무 커지지 않게 폭을 잡아 준다 */
+@media (max-width:999px){
+  .office-card--contact{max-width:420px;margin-inline:auto;}
+}
+@media (max-width:959px){
+  .office-card--desk{max-width:440px;margin-inline:auto;}
+}
+
+@media (min-width:960px){
+  .process-split{
+    grid-template-columns:minmax(0,1.28fr) minmax(0,.72fr);
+    gap:clamp(32px,4vw,54px);
+    align-items:start;
+  }
+  /* 단계는 2×2 — 560px대 2단 배치 규칙을 그대로 쓴다 */
+  .process-split .steps{grid-template-columns:repeat(2,minmax(0,1fr));}
+  .process-split .step{
+    padding:26px 24px 24px 0;
+    border-bottom:1px solid var(--lav-line);
+  }
+  .process-split .step + .step{padding-left:0;border-left:0;}
+  .process-split .step:nth-child(even){
+    padding-left:24px;
+    border-left:1px solid var(--lav-line);
+  }
+  .process-split .step::before{left:0;width:28px;}
+  .process-split .step + .step::before{left:0;}
+  .process-split .step:nth-child(even)::before{left:24px;}
+  .process-split .step:nth-last-child(-n+2){border-bottom:0;}
+}
+
+@media (min-width:1000px){
+  .contact-panel{
+    display:grid;
+    grid-template-columns:minmax(0,1fr) minmax(0,.6fr);
+    gap:clamp(30px,4vw,54px);
+    align-items:center;
+  }
+  .contact-panel .contact-cards{grid-template-columns:repeat(1,minmax(0,1fr));}
+}
 </style>
 </head>
 
@@ -2169,7 +2302,7 @@ button{font-family:inherit;}
         </div>
 
         <article class="ceo-card reveal" aria-labelledby="ceoName">
-          <img class="ceo-photo" src="ceo-profile.jpg" width="800" height="1067" alt="리안마케팅 박선신 대표 병원성장 큐레이터" loading="lazy" decoding="async">
+          <img class="ceo-photo" src="assets/ceo-profile.jpg" width="800" height="1067" alt="리안마케팅 박선신 대표 병원성장 큐레이터" loading="lazy" decoding="async">
           <div class="ceo-head">
             <span class="ceo-mono" aria-hidden="true">박</span>
             <div>
@@ -2235,6 +2368,7 @@ button{font-family:inherit;}
 
       <div class="services-grid">
         <article class="svc reveal">
+          <img class="svc-thumb" src="assets/thumb-blog.png" width="800" height="500" alt="브랜드 블로그 글 화면 목업 — 질환 정보 글 제목과 본문, 이미지 자리, 해시태그가 보이는 병원 블로그 글" loading="lazy" decoding="async">
           <span class="svc-icon" aria-hidden="true">
             <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
               <path d="M7 3.5h6.5L19 9v11a1.5 1.5 0 0 1-1.5 1.5h-10A1.5 1.5 0 0 1 6 20V5a1.5 1.5 0 0 1 1-1.5Z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/>
@@ -2249,6 +2383,7 @@ button{font-family:inherit;}
         </article>
 
         <article class="svc svc--feature reveal">
+          <img class="svc-thumb" src="assets/thumb-place.png" width="800" height="500" alt="네이버 플레이스 검색 결과 목업 — ‘○○피부과’가 검색 결과에 진료과목·키워드와 함께 노출된 화면" loading="lazy" decoding="async">
           <span class="svc-icon" aria-hidden="true">
             <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
               <path d="M12 21.2c3.9-3.5 6.6-6.9 6.6-10.4a6.6 6.6 0 1 0-13.2 0c0 3.5 2.7 6.9 6.6 10.4Z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/>
@@ -2262,6 +2397,7 @@ button{font-family:inherit;}
         </article>
 
         <article class="svc reveal">
+          <img class="svc-thumb" src="assets/thumb-cardnews.jpg" width="800" height="500" alt="카드뉴스 세트 목업 — 리안 톤(플럼·라벤더)으로 다시 그린 4장 카드뉴스(회복 타임라인·집에서 할 수 있는 것·병원에 가야 할 때)를 겹쳐 놓은 예시" loading="lazy" decoding="async">
           <span class="svc-icon" aria-hidden="true">
             <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
               <path d="M20 12.5a7 7 0 0 1-7 7H8l-4 2.2V12.5a7 7 0 0 1 7-7h2a7 7 0 0 1 7 7Z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/>
@@ -2275,6 +2411,7 @@ button{font-family:inherit;}
         </article>
 
         <article class="svc reveal">
+          <img class="svc-thumb" src="assets/thumb-report.png" width="800" height="500" alt="주간 리포트 목업 — 블로그·플레이스·카페 운영 현황과 검수 상태를 정리한 리포트 카드" loading="lazy" decoding="async">
           <span class="svc-icon" aria-hidden="true">
             <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
               <path d="M4 20h16" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
@@ -2488,34 +2625,43 @@ button{font-family:inherit;}
   <!-- ================= PROCESS ================= -->
   <section class="section process" id="process" data-view="services" aria-labelledby="processTitle">
     <div class="wrap">
-      <div class="section-head reveal">
-        <p class="eyebrow">Process</p>
-        <h2 id="processTitle">진행 절차</h2>
-        <p class="lead">상담부터 발행·보고까지 네 단계로 진행됩니다.</p>
-      </div>
+      <div class="process-split">
+        <div class="process-main">
+          <div class="section-head reveal">
+            <p class="eyebrow">Process</p>
+            <h2 id="processTitle">진행 절차</h2>
+            <p class="lead">상담부터 발행·보고까지 네 단계로 진행됩니다.</p>
+          </div>
 
-      <ol class="steps">
-        <li class="step reveal">
-          <span class="step-num">01</span>
-          <h3>사전 상담 및 현황 진단</h3>
-          <p>현재 발행 현황과 진료과목, 지역 경쟁도를 함께 살핍니다.</p>
-        </li>
-        <li class="step reveal">
-          <span class="step-num">02</span>
-          <h3>맞춤 채널·패키지 제안</h3>
-          <p>필요한 채널과 월간 패키지를 정리해 제안드립니다.</p>
-        </li>
-        <li class="step reveal">
-          <span class="step-num">03</span>
-          <h3>원고 기획·의료광고법 검수</h3>
-          <p>원고 기획 단계에서 의료광고법 기준을 사전에 점검합니다.</p>
-        </li>
-        <li class="step reveal">
-          <span class="step-num">04</span>
-          <h3>콘텐츠 발행 및 정기 보고</h3>
-          <p>발행 후 주간·월말 보고로 운영 현황을 공유합니다.</p>
-        </li>
-      </ol>
+          <ol class="steps">
+            <li class="step reveal">
+              <span class="step-num">01</span>
+              <h3>사전 상담 및 현황 진단</h3>
+              <p>현재 발행 현황과 진료과목, 지역 경쟁도를 함께 살핍니다.</p>
+            </li>
+            <li class="step reveal">
+              <span class="step-num">02</span>
+              <h3>맞춤 채널·패키지 제안</h3>
+              <p>필요한 채널과 월간 패키지를 정리해 제안드립니다.</p>
+            </li>
+            <li class="step reveal">
+              <span class="step-num">03</span>
+              <h3>원고 기획·의료광고법 검수</h3>
+              <p>원고 기획 단계에서 의료광고법 기준을 사전에 점검합니다.</p>
+            </li>
+            <li class="step reveal">
+              <span class="step-num">04</span>
+              <h3>콘텐츠 발행 및 정기 보고</h3>
+              <p>발행 후 주간·월말 보고로 운영 현황을 공유합니다.</p>
+            </li>
+          </ol>
+        </div>
+
+        <figure class="office-card office-card--desk reveal">
+          <span class="office-frame"><img class="office-photo" src="assets/office-desk-wide.jpg" width="900" height="1124" alt="해가 드는 사무실 책상 — 모니터와 노트북, 흰색 사무용 의자와 화분이 놓인 작업 자리" loading="lazy" decoding="async"></span>
+          <figcaption class="office-cap"><b>Workspace</b>리안마케팅 작업실 · 인천</figcaption>
+        </figure>
+      </div>
     </div>
   </section>
 
@@ -2729,51 +2875,57 @@ button{font-family:inherit;}
   <section class="section contact" id="contact" data-view="contact" aria-labelledby="contactTitle">
     <div class="wrap">
       <div class="contact-panel reveal">
-        <p class="eyebrow">Contact</p>
-        <h2 id="contactTitle">병원에 맞는 콘텐츠 전략부터<br>함께 정리해 드립니다</h2>
-        <p class="lead">
-          전화 또는 메일로 연락 주시면 현재 발행 현황을 듣고,
-          필요한 채널과 범위를 정리해 안내드립니다.
-        </p>
+        <div class="contact-main">
+          <p class="eyebrow">Contact</p>
+          <h2 id="contactTitle">병원에 맞는 콘텐츠 전략부터<br>함께 정리해 드립니다</h2>
+          <p class="lead">
+            전화 또는 메일로 연락 주시면 현재 발행 현황을 듣고,
+            필요한 채널과 범위를 정리해 안내드립니다.
+          </p>
 
-        <div class="contact-cards">
-          <a class="contact-card" href="tel:01062725426">
-            <span class="contact-card-icon" aria-hidden="true">
-              <svg width="19" height="19" viewBox="0 0 24 24" fill="none">
-                <path d="M6.6 3.8h2.1c.5 0 .9.3 1 .8l.8 3c.1.4 0 .8-.4 1L8.6 9.8a11.6 11.6 0 0 0 5.6 5.6l1.2-1.5c.2-.3.6-.4 1-.3l3 .8c.5.1.8.5.8 1v2.1c0 1.1-.9 2-2 2A15.9 15.9 0 0 1 4.6 5.8c0-1.1.9-2 2-2Z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/>
-              </svg>
-            </span>
-            <span class="contact-card-body">
-              <span class="contact-card-label">Phone</span>
-              <span class="contact-card-value contact-card-value--num">010-6272-5426</span>
-            </span>
-            <span class="contact-card-arrow" aria-hidden="true">
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none">
-                <path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
-              </svg>
-            </span>
-          </a>
+          <div class="contact-cards">
+            <a class="contact-card" href="tel:01062725426">
+              <span class="contact-card-icon" aria-hidden="true">
+                <svg width="19" height="19" viewBox="0 0 24 24" fill="none">
+                  <path d="M6.6 3.8h2.1c.5 0 .9.3 1 .8l.8 3c.1.4 0 .8-.4 1L8.6 9.8a11.6 11.6 0 0 0 5.6 5.6l1.2-1.5c.2-.3.6-.4 1-.3l3 .8c.5.1.8.5.8 1v2.1c0 1.1-.9 2-2 2A15.9 15.9 0 0 1 4.6 5.8c0-1.1.9-2 2-2Z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/>
+                </svg>
+              </span>
+              <span class="contact-card-body">
+                <span class="contact-card-label">Phone</span>
+                <span class="contact-card-value contact-card-value--num">010-6272-5426</span>
+              </span>
+              <span class="contact-card-arrow" aria-hidden="true">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none">
+                  <path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+              </span>
+            </a>
 
-          <a class="contact-card" href="mailto:lianblogmarketing@gmail.com">
-            <span class="contact-card-icon" aria-hidden="true">
-              <svg width="19" height="19" viewBox="0 0 24 24" fill="none">
-                <rect x="3" y="5.5" width="18" height="13" rx="2.5" stroke="currentColor" stroke-width="1.5"/>
-                <path d="m4.5 7.5 7.5 5.4 7.5-5.4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
-              </svg>
-            </span>
-            <span class="contact-card-body">
-              <span class="contact-card-label">Email</span>
-              <span class="contact-card-value">lianblogmarketing@gmail.com</span>
-            </span>
-            <span class="contact-card-arrow" aria-hidden="true">
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none">
-                <path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
-              </svg>
-            </span>
-          </a>
+            <a class="contact-card" href="mailto:lianblogmarketing@gmail.com">
+              <span class="contact-card-icon" aria-hidden="true">
+                <svg width="19" height="19" viewBox="0 0 24 24" fill="none">
+                  <rect x="3" y="5.5" width="18" height="13" rx="2.5" stroke="currentColor" stroke-width="1.5"/>
+                  <path d="m4.5 7.5 7.5 5.4 7.5-5.4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+              </span>
+              <span class="contact-card-body">
+                <span class="contact-card-label">Email</span>
+                <span class="contact-card-value">lianblogmarketing@gmail.com</span>
+              </span>
+              <span class="contact-card-arrow" aria-hidden="true">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none">
+                  <path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+              </span>
+            </a>
+          </div>
+
+          <p class="contact-foot">전화와 메일 중 편한 방법으로 연락 주세요.</p>
         </div>
 
-        <p class="contact-foot">전화와 메일 중 편한 방법으로 연락 주세요.</p>
+        <figure class="office-card office-card--contact reveal">
+          <span class="office-frame"><img class="office-photo" src="assets/office-laptop-closeup.jpg" width="1086" height="1448" alt="책상 위 노트북과 머그컵 — 네이버 화면이 열린 노트북 옆으로 수첩과 펜꽂이가 놓인 사무실 풍경" loading="lazy" decoding="async"></span>
+        </figure>
       </div>
     </div>
   </section>
