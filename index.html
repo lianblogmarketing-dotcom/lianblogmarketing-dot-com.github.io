@@ -587,7 +587,7 @@ button{font-family:inherit;}
   width:100%;
   height:100%;
   object-fit:cover;
-  object-position:50% 32%;
+  object-position:50% 81%;
 }
 .hero-shot::after{
   content:"";
@@ -1926,10 +1926,12 @@ button{font-family:inherit;}
 /* 사진과 카드가 쌓이는 폭에서는 사진을 조금 낮추고 겹침을 줄인다 */
 @media (max-width:959px){
   .hero-shot{max-width:460px;aspect-ratio:4 / 3;border-radius:20px;}
+  .hero-shot img{object-position:50% 79%;}
   .hero-visual .panel{margin-top:-56px;}
 }
 @media (max-width:599px){
   .hero-shot{aspect-ratio:16 / 10;border-radius:18px;}
+  .hero-shot img{object-position:50% 71%;}
   .hero-shot-tag{top:10px;left:10px;padding:5px 10px;font-size:11px;}
   .hero-shot-tag b{font-size:10px;letter-spacing:.16em;}
   .hero-visual .panel{width:100%;margin-top:-40px;}
@@ -1939,6 +1941,7 @@ button{font-family:inherit;}
 @media (min-width:760px) and (max-width:959px){
   .hero-visual{flex-direction:row;align-items:center;gap:clamp(16px,2.5vw,26px);}
   .hero-shot{flex:1 1 300px;max-width:340px;aspect-ratio:4 / 5;}
+  .hero-shot img{object-position:50% 66%;}
   .hero-visual .panel{flex:0 1 400px;margin-top:0;}
 }
 
@@ -2255,7 +2258,7 @@ button{font-family:inherit;}
         <!-- 작업실 사진 + 장식용 리포트 카드 -->
         <div class="hero-visual reveal">
           <figure class="hero-shot">
-            <img src="assets/office-desk-wide.jpg" width="900" height="1124" alt="해가 드는 리안마케팅 작업실 — 네이버 화면이 열린 노트북과 모니터, 흰색 사무용 의자가 놓인 책상" decoding="async">
+            <img src="assets/office-laptop-closeup.jpg" width="1086" height="1448" alt="리안마케팅 작업실 책상 위 노트북 — 네이버 브랜드 블로그 화면이 열려 있고 머그컵과 수첩, 펜꽂이가 놓인 자리" decoding="async">
             <figcaption class="hero-shot-tag"><b>WORKSPACE</b>리안마케팅 작업실 · 인천</figcaption>
           </figure>
           <div class="panel" aria-hidden="true">
