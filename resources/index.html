@@ -213,6 +213,8 @@ button{font-family:inherit;}
 .nav-cta{padding:10px 18px;border-radius:999px;background:var(--plum);color:#fff !important;font-weight:600;font-size:16px;}
 .nav-cta:hover{background:var(--plum-2);}
 @media (max-width:859px){
+  /* 헤더가 두 줄(브랜드 + 탭)이라 고정 높이에 맞춰 앵커 위치를 내린다 */
+  html{scroll-padding-top:128px;}
   .header-inner{flex-wrap:wrap;gap:0;min-height:0;padding-top:6px;}
   .brand{padding:6px 0 8px;}
   .brand-en{font-size:10.5px;}
