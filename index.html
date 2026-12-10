@@ -564,12 +564,73 @@ button{font-family:inherit;}
 }
 .hero-facts svg{flex:none;color:var(--accent);}
 
-/* --- hero panel (decorative report card) --- */
+/* --- hero: 작업실 사진 + 주간 리포트 카드 --- */
 .hero-visual{
   position:relative;
   display:flex;
-  justify-content:center;
+  flex-direction:column;
+  align-items:center;
+  isolation:isolate;
 }
+.hero-shot{
+  position:relative;
+  margin:0;
+  width:100%;
+  aspect-ratio:5 / 4;
+  border-radius:22px;
+  overflow:hidden;
+  background:var(--lav-soft);
+  border:1px solid var(--lav-line);
+  box-shadow:0 44px 80px -64px rgba(36,25,53,.85);
+}
+.hero-shot img{
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  object-position:50% 32%;
+}
+.hero-shot::after{
+  content:"";
+  position:absolute;
+  inset:0;
+  background:linear-gradient(180deg, rgba(36,25,53,.16) 0%, rgba(36,25,53,.02) 26%, rgba(36,25,53,0) 44%);
+  pointer-events:none;
+}
+.hero-shot-tag{
+  position:absolute;
+  top:14px;
+  left:14px;
+  z-index:2;
+  display:inline-flex;
+  align-items:center;
+  gap:8px;
+  padding:6px 12px;
+  border-radius:999px;
+  background:rgba(255,255,255,.88);
+  -webkit-backdrop-filter:blur(8px);
+  backdrop-filter:blur(8px);
+  color:var(--plum);
+  font-size:12px;
+  font-weight:600;
+  letter-spacing:-0.01em;
+  line-height:1.4;
+  box-shadow:0 8px 20px -16px rgba(36,25,53,.9);
+}
+.hero-shot-tag b{
+  font-family:var(--serif);
+  font-size:10.5px;
+  font-weight:400;
+  letter-spacing:.18em;
+  color:var(--accent-deep);
+}
+.hero-visual .panel{
+  width:min(100%, 420px);
+  max-width:420px;
+  margin-top:-72px;
+  margin-inline:auto;
+}
+
+/* --- hero panel (decorative report card) --- */
 .panel{
   position:relative;
   width:100%;
@@ -1853,8 +1914,32 @@ button{font-family:inherit;}
     grid-template-columns:minmax(0,1.02fr) minmax(0,.98fr);
     gap:clamp(40px,5vw,72px);
   }
-  .hero-visual{justify-content:flex-end;}
-  .panel{max-width:420px;}
+  .hero-visual{align-items:stretch;}
+  .hero-visual .panel{
+    width:min(100%, 400px);
+    max-width:400px;
+    margin-top:-86px;
+    margin-inline:0;
+  }
+}
+
+/* 사진과 카드가 쌓이는 폭에서는 사진을 조금 낮추고 겹침을 줄인다 */
+@media (max-width:959px){
+  .hero-shot{max-width:460px;aspect-ratio:4 / 3;border-radius:20px;}
+  .hero-visual .panel{margin-top:-56px;}
+}
+@media (max-width:599px){
+  .hero-shot{aspect-ratio:16 / 10;border-radius:18px;}
+  .hero-shot-tag{top:10px;left:10px;padding:5px 10px;font-size:11px;}
+  .hero-shot-tag b{font-size:10px;letter-spacing:.16em;}
+  .hero-visual .panel{width:100%;margin-top:-40px;}
+}
+
+/* 태블릿: 사진과 리포트 카드를 나란히 — 세로로 쌓으면 첫 화면이 너무 길어진다 */
+@media (min-width:760px) and (max-width:959px){
+  .hero-visual{flex-direction:row;align-items:center;gap:clamp(16px,2.5vw,26px);}
+  .hero-shot{flex:1 1 300px;max-width:340px;aspect-ratio:4 / 5;}
+  .hero-visual .panel{flex:0 1 400px;margin-top:0;}
 }
 
 @media (min-width:1080px){
@@ -2167,9 +2252,13 @@ button{font-family:inherit;}
           </ul>
         </div>
 
-        <!-- 장식용 리포트 카드 -->
-        <div class="hero-visual reveal" aria-hidden="true">
-          <div class="panel">
+        <!-- 작업실 사진 + 장식용 리포트 카드 -->
+        <div class="hero-visual reveal">
+          <figure class="hero-shot">
+            <img src="assets/office-desk-wide.jpg" width="900" height="1124" alt="해가 드는 리안마케팅 작업실 — 네이버 화면이 열린 노트북과 모니터, 흰색 사무용 의자가 놓인 책상" decoding="async">
+            <figcaption class="hero-shot-tag"><b>WORKSPACE</b>리안마케팅 작업실 · 인천</figcaption>
+          </figure>
+          <div class="panel" aria-hidden="true">
             <div class="panel-head">
               <span class="panel-label">Weekly Report</span>
               <span class="panel-pill">운영 현황</span>
