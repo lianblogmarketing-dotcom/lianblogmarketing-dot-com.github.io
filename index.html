@@ -16,13 +16,12 @@
 <!-- 공개 주소: https://lianmarketing.com/ (GitHub Pages + 커스텀 도메인) -->
 <link rel="canonical" href="https://lianmarketing.com/">
 
-<!-- 파비콘: 리안 로고 마크(명함 로고) — 구글 검색이 읽을 수 있는 실제 파일 -->
-<link rel="icon" href="/favicon.ico" sizes="any">
-<link rel="icon" type="image/png" sizes="48x48" href="/favicon-48x48.png">
-<link rel="icon" type="image/png" sizes="96x96" href="/favicon-96x96.png">
-<link rel="icon" type="image/png" sizes="192x192" href="/favicon-192x192.png">
-<link rel="icon" type="image/svg+xml" href="/favicon.svg">
-<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+<!-- 파비콘: 리안 공식 로고(구글 드라이브 원본 · 보라 연결 심볼) — 구글 검색이 읽을 수 있는 실제 파일 -->
+<link rel="icon" href="/favicon.ico?v=20261212" sizes="any">
+<link rel="icon" type="image/png" sizes="48x48" href="/favicon-48x48.png?v=20261212">
+<link rel="icon" type="image/png" sizes="96x96" href="/favicon-96x96.png?v=20261212">
+<link rel="icon" type="image/png" sizes="192x192" href="/favicon-192x192.png?v=20261212">
+<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png?v=20261212">
 
 <!-- Open Graph -->
 <meta property="og:type" content="website">
@@ -49,6 +48,13 @@
   "name": "리안마케팅",
   "alternateName": "Lian Marketing",
   "url": "https://lianmarketing.com/",
+  "logo": {
+    "@type": "ImageObject",
+    "url": "https://lianmarketing.com/favicon-192x192.png",
+    "width": 192,
+    "height": 192
+  },
+  "image": "https://lianmarketing.com/og-image.png",
   "sameAs": [
     "https://blog.naver.com/lian-marketing"
   ],
@@ -411,13 +417,13 @@ button{font-family:inherit;}
   gap:11px;
   padding:6px 0;
 }
-/* 명함 로고 마크 — 두 고리를 잇는 리안 심볼(환자와 병원을 연결)
-   색은 명함 로고의 딥 네이비플럼(#1A1448) 그대로 */
+/* 리안 공식 로고 마크 — 두 고리를 잇는 리안 심볼(환자와 병원을 연결)
+   구글 드라이브 원본 로고(보라 #472E94)를 투명 배경 PNG로 쓴다 (assets/lian-logo.png) */
 .brand-mark{
-  width:23px;
+  width:auto;
   height:34.5px;
   flex:none;
-  color:#1A1448;
+  object-fit:contain;
   filter:drop-shadow(0 5px 8px rgba(36,25,53,.16));
 }
 .brand-text{display:flex;flex-direction:column;gap:1px;}
@@ -2180,7 +2186,7 @@ button{font-family:inherit;}
 <header class="site-header" id="siteHeader">
   <div class="wrap header-inner">
     <a class="brand" href="#home" aria-label="리안마케팅 홈으로">
-      <svg class="brand-mark" viewBox="0 0 120 180" aria-hidden="true" focusable="false"><path fill="currentColor" fill-rule="evenodd" d="M41.9 68.3A30 30 0 1 1 58 75.7L58 80.7A10 10 0 1 0 58 100.3L58 105.7A30 30 0 1 1 45.7 113.9A25.85 25.85 0 0 1 41.9 68.3ZM49 46a13 13 0 1 1 26 0a13 13 0 1 1-26 0ZM55 134a13 13 0 1 1 26 0a13 13 0 1 1-26 0Z"/></svg>
+      <img class="brand-mark" src="/assets/lian-logo.png?v=20261212" alt="" width="25" height="34" aria-hidden="true" decoding="async">
       <span class="brand-text">
         <span class="brand-ko">리안마케팅</span>
         <span class="brand-en">LIAN MARKETING</span>
@@ -3039,7 +3045,7 @@ button{font-family:inherit;}
     <div class="footer-top">
       <div class="footer-brand">
         <a class="brand" href="#home" aria-label="리안마케팅 홈으로">
-          <svg class="brand-mark" viewBox="0 0 120 180" aria-hidden="true" focusable="false"><path fill="currentColor" fill-rule="evenodd" d="M41.9 68.3A30 30 0 1 1 58 75.7L58 80.7A10 10 0 1 0 58 100.3L58 105.7A30 30 0 1 1 45.7 113.9A25.85 25.85 0 0 1 41.9 68.3ZM49 46a13 13 0 1 1 26 0a13 13 0 1 1-26 0ZM55 134a13 13 0 1 1 26 0a13 13 0 1 1-26 0Z"/></svg>
+          <img class="brand-mark" src="/assets/lian-logo.png?v=20261212" alt="" width="25" height="34" aria-hidden="true" decoding="async">
           <span class="brand-text">
             <span class="brand-ko">리안마케팅</span>
             <span class="brand-en">LIAN MARKETING</span>
