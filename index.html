@@ -58,7 +58,7 @@
   "sameAs": [
     "https://blog.naver.com/lian-marketing"
   ],
-  "description": "병원성장 큐레이터 박선신이 운영하는 리안마케팅. 정형외과·내과·이비인후과·피부과·치과·한의원 등 전 진료과목 병의원의 네이버 플레이스 관리, 병원 블로그 대행, 네이버 카페 콘텐츠 마케팅을 대행합니다. 의료광고법을 준수하는 원고 기획·작성·발행과 주간·월말 리포트를 제공합니다.",
+  "description": "병원성장 큐레이터 박선신이 운영하는 리안마케팅. 정형외과·내과·이비인후과·피부과·치과·한의원 등 전 진료과목 병의원의 네이버 플레이스 관리, 병원 블로그 대행, 네이버 카페 콘텐츠 마케팅을 대행합니다. AI 도구로 전문 지식을 깊게 조사하고, 원고는 대표가 방향을 잡고 전담 작가와 함께 직접 작성하며, 의료광고법을 준수하는 원고 기획·작성·발행과 주간·월말 리포트를 제공합니다.",
   "telephone": "+82-10-6272-5426",
   "email": "lianblogmarketing@gmail.com",
   "vatID": "829-19-02416",
@@ -161,6 +161,14 @@
       "acceptedAnswer": {
         "@type": "Answer",
         "text": "질환·검사·치료 정보와 병원 소식을 원고로 기획하고 작성해 네이버 블로그에 발행합니다. 원장님과 병원의 진료 기준을 먼저 확인한 뒤 원고를 쓰고, 발행 전 원장님 검수를 거칩니다. 발행 편수와 주제는 월 단위로 정해 함께 운영합니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "AI로 글을 쓰나요? 원고는 누가 쓰나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "AI는 환자가 찾는 말과 전문 지식을 깊게 검색·조사하는 도구로 활용합니다. 원고는 대표가 방향을 잡고 전담 작가가 함께 직접 씁니다. 요즘 AI가 뭐든 만들어 주는 시대에서, 환자에게 끝까지 읽히는 글은 결국 사람의 냄새가 나는 글이라고 생각합니다."
       }
     },
     {
@@ -835,6 +843,29 @@ button{font-family:inherit;}
   line-height:1.72;
   color:var(--ink-2);
   max-width:38ch;
+}
+.philosophy-band{
+  margin:26px 0 0;
+  padding:26px 28px 24px;
+  border-radius:var(--radius);
+  border:1px solid var(--lav-line);
+  border-left:4px solid var(--accent);
+  background:linear-gradient(135deg,#FFFFFF 0%,#F6F1FC 100%);
+  box-shadow:0 18px 40px -38px rgba(36,25,53,.55);
+}
+.philosophy-band blockquote p{
+  font-size:clamp(19px,2.4vw,25px);
+  line-height:1.5;
+  font-weight:700;
+  letter-spacing:-0.035em;
+  color:var(--plum);
+}
+.philosophy-band figcaption{
+  margin-top:12px;
+  font-size:15.5px;
+  line-height:1.75;
+  color:var(--ink-2);
+  max-width:76ch;
 }
 
 /* ============================================================
@@ -2303,6 +2334,12 @@ button{font-family:inherit;}
               </svg>
               대표 1:1 전담
             </li>
+            <li>
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <path d="M20 6 9 17l-5-5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+              대표가 방향을 잡고 전담 작가가 함께 작성
+            </li>
           </ul>
         </div>
 
@@ -2370,7 +2407,7 @@ button{font-family:inherit;}
         <p class="eyebrow">Why Lian Marketing</p>
         <h2 id="strengthsTitle">병원을 아는 사람이<br><span class="accent">원고를 씁니다</span></h2>
         <p class="lead">
-          단순한 광고 대행이 아니라, 병원 현장을 아는 실무진이 환자의 눈높이와 의료광고 기준을 함께 생각합니다.
+          단순한 광고 대행이 아니라, 병원 현장을 아는 대표와 전담 작가가 함께 환자의 눈높이와 의료광고 기준을 생각하며 원고를 씁니다.
         </p>
       </div>
 
@@ -2390,7 +2427,7 @@ button{font-family:inherit;}
         <article class="s-card reveal">
           <span class="s-num" aria-hidden="true">03</span>
           <h3>대표 1:1 전담 밀착 케어</h3>
-          <p>상담과 전략 수립, 최종 검수·보고는 대표가 1:1로 직접 챙기고, 원고 제작과 발행은 전담 실무진이 함께 진행합니다. 중간에 담당자가 바뀌지 않습니다.</p>
+          <p>상담과 전략 수립, 최종 검수·보고는 대표가 1:1로 직접 챙기고, 원고는 대표가 방향을 잡고 전담 작가가 함께 직접 씁니다. 중간에 담당자가 바뀌지 않습니다.</p>
         </article>
 
         <article class="s-card reveal">
@@ -2399,6 +2436,15 @@ button{font-family:inherit;}
           <p>단기 자극이 아닌 병원의 신뢰를 쌓는 콘텐츠를 플레이스와 블로그에 꾸준히 쌓아, 검색에서도 오래 남는 자산을 만듭니다.</p>
         </article>
       </div>
+
+      <figure class="philosophy-band reveal">
+        <blockquote>
+          <p>요즘 AI가 뭐든 만들어 주는 시대에서, 환자에게 끝까지 읽히는 글은 결국 사람의 냄새가 나는 글입니다.</p>
+        </blockquote>
+        <figcaption>
+          다른 회사는 작가가 없어지고 있지만, 리안마케팅은 AI 도구로 우리가 알지 못하는 전문 지식을 깊게 검색·조사하고, 글은 사람이 직접 작성합니다. 리안에 작가가 있는 이유입니다.
+        </figcaption>
+      </figure>
     </div>
   </section>
 
@@ -2409,7 +2455,7 @@ button{font-family:inherit;}
         <p class="eyebrow">About Lian Marketing</p>
         <h2 id="aboutTitle">콘텐츠를 만드는 사람과<br><span class="accent">일하는 방식</span></h2>
         <p class="lead">
-          병원 원무 16년 차, 원무과장 출신 대표가 환자의 자리에서 다시 쓴 콘텐츠 이야기입니다.
+          병원 원무 16년 차, 원무과장 출신 대표가 전담 작가와 함께 환자의 자리에서 다시 쓰는 콘텐츠 이야기입니다.
         </p>
       </div>
 
@@ -2498,7 +2544,19 @@ button{font-family:inherit;}
               </span>
               <div>
                 <h4>대표 1:1 전담 운영, 원장님 소개로 이어지는 신뢰</h4>
-                <p>영업 후 담당자가 바뀌는 구조가 아니라, 전담 운영진과 함께 전략 수립·최종 검수·원장님 소통을 대표가 끝까지 책임집니다.</p>
+                <p>영업 후 담당자가 바뀌는 구조가 아니라, 대표가 방향을 잡고 전담 작가가 함께 원고를 직접 쓰며, 전략 수립·최종 검수·원장님 소통을 대표가 끝까지 책임집니다.</p>
+              </div>
+            </li>
+            <li class="ceo-item">
+              <span class="ceo-ico" aria-hidden="true">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none">
+                  <circle cx="10.5" cy="10.5" r="5.5" stroke="currentColor" stroke-width="1.5"/>
+                  <path d="M15 15l4.5 4.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+                </svg>
+              </span>
+              <div>
+                <h4>AI는 조사 도구로, 글은 사람이 직접</h4>
+                <p>AI 도구로 우리가 알지 못하는 전문 지식을 깊게 검색·조사하고, 글은 대표가 방향을 잡고 전담 작가와 함께 직접 씁니다. 리안에 작가가 있는 이유입니다.</p>
               </div>
             </li>
           </ul>
@@ -2837,6 +2895,13 @@ button{font-family:inherit;}
         </details>
 
         <details class="faq-item reveal">
+          <summary>AI로 글을 쓰나요? 원고는 누가 쓰나요?</summary>
+          <div class="faq-answer">
+            <p>AI는 환자가 찾는 말과 전문 지식을 깊게 검색·조사하는 도구로 활용합니다. 원고는 대표가 방향을 잡고 전담 작가가 함께 직접 씁니다. 요즘 AI가 뭐든 만들어 주는 시대에서, 환자에게 끝까지 읽히는 글은 결국 사람의 냄새가 나는 글이라고 생각합니다.</p>
+          </div>
+        </details>
+
+        <details class="faq-item reveal">
           <summary>네이버 플레이스 관리는 무엇을 하나요?</summary>
           <div class="faq-answer">
             <p>진료시간·진료과목·주차·편의 정보 같은 기본 정보를 실제와 맞게 정리하고, 계절과 질환에 맞춘 소식과 사진을 꾸준히 올립니다. 지역 검색어가 어떤 말로 들어오는지 확인해 정보 구성을 점검합니다. 노출 순위를 보장하지는 않으며, 순위 조작 방식은 쓰지 않습니다.</p>
@@ -2882,7 +2947,7 @@ button{font-family:inherit;}
           <p class="eyebrow">BLOG · LIAN MARKETING</p>
           <h2 id="blogTitle">리안마케팅 <span class="accent">블로그</span></h2>
           <p class="lead">
-            원무과장 출신 대표(병원성장 큐레이터)가 병원과 환자 사이의 맥락을 직접 기록합니다.
+            원무과장 출신 대표(병원성장 큐레이터)가 방향을 잡고 전담 작가와 함께, 병원과 환자 사이의 맥락을 기록합니다.
             병원 마케팅 순서부터 플레이스·블로그·카페·의료광고 기준까지, 원장님이 실제로 궁금해하는 이야기를 모았습니다.
           </p>
         </div>

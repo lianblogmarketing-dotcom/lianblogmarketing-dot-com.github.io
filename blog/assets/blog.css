@@ -169,6 +169,19 @@ button{font-family:inherit;}
   font-size:14.5px;font-weight:600;color:var(--ink-2);letter-spacing:-.015em;
 }
 .blog-hero-points li b{color:var(--accent-deep);font-weight:700;}
+.blog-hero-quote{
+  margin:24px 0 0;padding:20px 22px 18px 24px;max-width:760px;
+  border-left:3px solid var(--accent);border-radius:0 16px 16px 0;
+  background:linear-gradient(135deg,#FFFFFF 0%,#F6F1FC 100%);
+  box-shadow:0 18px 40px -38px rgba(36,25,53,.55);
+}
+.blog-hero-quote blockquote p{
+  font-size:clamp(17px,2vw,20px);line-height:1.55;font-weight:700;
+  color:var(--plum);letter-spacing:-.03em;
+}
+.blog-hero-quote figcaption{
+  margin-top:9px;font-size:14.5px;line-height:1.7;color:var(--ink-2);
+}
 
 .filter-bar{
   display:flex;flex-wrap:wrap;gap:8px;align-items:center;
@@ -371,6 +384,7 @@ ol.steps li::before{
 .author-box b{display:block;font-size:16.5px;color:var(--plum);letter-spacing:-.03em;}
 .author-box span{display:block;margin-top:2px;font-size:13px;color:var(--ink-3);}
 .author-box p{margin:8px 0 0;font-size:14.5px;line-height:1.65;color:var(--ink-2);}
+.author-box p strong{color:var(--plum);}
 
 /* related & post nav */
 .related{margin-top:42px;padding-top:30px;border-top:1px solid var(--lav-line);}
