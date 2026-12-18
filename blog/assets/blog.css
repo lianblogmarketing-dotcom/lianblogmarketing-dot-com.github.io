@@ -175,6 +175,7 @@ button{font-family:inherit;}
   background:linear-gradient(135deg,#FFFFFF 0%,#F6F1FC 100%);
   box-shadow:0 18px 40px -38px rgba(36,25,53,.55);
 }
+.blog-hero-quote blockquote{margin:0;}
 .blog-hero-quote blockquote p{
   font-size:clamp(17px,2vw,20px);line-height:1.55;font-weight:700;
   color:var(--plum);letter-spacing:-.03em;
