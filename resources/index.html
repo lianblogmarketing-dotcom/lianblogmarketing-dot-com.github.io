@@ -43,6 +43,8 @@
   "description": "의료광고 금지 표현 체크리스트, 병원 플레이스·블로그 자가진단표, 병의원 연간 마케팅 캘린더를 제공하는 무료 자료실.",
   "url": "https://lianmarketing.com/resources/",
   "inLanguage": "ko-KR",
+  "about": {"@type": "MedicalOrganization", "name": "병의원·의료기관"},
+  "audience": {"@type": "MedicalOrganization", "name": "병원·의원 원장님과 원무·실장님"},
   "dateModified": "2026-12-10",
   "isAccessibleForFree": true,
   "author": { "@type": "Organization", "name": "리안마케팅", "url": "https://lianmarketing.com/" },
@@ -588,6 +590,28 @@ table{width:100%;border-collapse:collapse;}
   .chk-item input{border-color:#999;}
 }
 </style>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "@id": "https://lianmarketing.com/resources/#breadcrumb",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "홈",
+      "item": "https://lianmarketing.com/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "무료 자료실",
+      "item": "https://lianmarketing.com/resources/"
+    }
+  ]
+}
+</script>
+
 </head>
 <body>
 <a class="skip" href="#main">본문으로 바로가기</a>
@@ -596,7 +620,7 @@ table{width:100%;border-collapse:collapse;}
 <header class="site-header" id="siteHeader">
   <div class="wrap header-inner">
     <a class="brand" href="https://lianmarketing.com/" aria-label="리안마케팅 홈으로">
-      <img class="brand-mark" src="/assets/lian-logo.png?v=20261212b" alt="" width="27" height="37" aria-hidden="true" decoding="async">
+      <img class="brand-mark" src="/assets/lian-logo.png?v=20261212b" alt="리안마케팅 로고" width="27" height="37" decoding="async">
       <span class="brand-text">
         <span class="brand-ko">리안마케팅</span>
         <span class="brand-en">LIAN MARKETING</span>
@@ -1081,7 +1105,7 @@ table{width:100%;border-collapse:collapse;}
     <div class="footer-top">
       <div class="footer-brand">
         <a class="brand" href="https://lianmarketing.com/" aria-label="리안마케팅 홈으로">
-          <img class="brand-mark" src="/assets/lian-logo.png?v=20261212b" alt="" width="27" height="37" aria-hidden="true" decoding="async">
+          <img class="brand-mark" src="/assets/lian-logo.png?v=20261212b" alt="리안마케팅 로고" width="27" height="37" decoding="async">
           <span class="brand-text">
             <span class="brand-ko">리안마케팅</span>
             <span class="brand-en">LIAN MARKETING</span>
