@@ -118,23 +118,23 @@ button{font-family:inherit;}
     radial-gradient(1100px 520px at 88% -10%, #EFE9FB 0%, rgba(239,233,251,0) 62%),
     radial-gradient(800px 420px at 0% 108%, #F4F1FB 0%, rgba(244,241,251,0) 60%),
     #fff;}
-.hero-grid{display:grid; grid-template-columns:minmax(0,1.06fr) minmax(0,.94fr); gap:clamp(28px, 5vw, 64px); align-items:center;}
-.hero h1{font-size:clamp(40px, 6vw, 78px); line-height:1.18; letter-spacing:-0.045em; font-weight:900; margin-top:22px;}
+.hero-inner{text-align:center; max-width:920px; margin-inline:auto;}
+.hero h1{font-size:clamp(40px, 6.4vw, 84px); line-height:1.16; letter-spacing:-0.045em; font-weight:900; margin-top:24px;}
 .hero h1 em{font-style:normal; color:var(--brand);}
-.hero-sub{margin-top:22px; font-size:clamp(18px, 2vw, 22px); color:var(--ink-2); line-height:1.65;}
-.hero-actions{display:flex; flex-wrap:wrap; gap:12px; margin-top:34px;}
-.hero-facts{display:flex; flex-wrap:wrap; gap:8px 18px; margin-top:28px; font-size:14.5px; color:var(--ink-3); font-weight:600;}
+.hero-sub{margin-top:24px; font-size:clamp(18px, 2vw, 23px); color:var(--ink-2); line-height:1.65;}
+.hero-actions{display:flex; flex-wrap:wrap; justify-content:center; gap:12px; margin-top:34px;}
+.hero-facts{display:flex; flex-wrap:wrap; justify-content:center; gap:8px 22px; margin-top:28px; font-size:15px; color:var(--ink-3); font-weight:600;}
 .hero-facts li{display:flex; align-items:center; gap:8px;}
 .hero-facts li::before{content:""; width:6px; height:6px; border-radius:50%; background:var(--brand-soft);}
-.hero-visual{position:relative;}
+.hero-visual{position:relative; max-width:380px; margin:clamp(40px, 5vw, 64px) auto 0;}
 .hero-photo{
   border-radius:30px; overflow:hidden; box-shadow:0 40px 80px -44px rgba(15,23,42,.55);
   border:1px solid rgba(15,23,42,.08); background:#fff;
 }
 .hero-photo img{width:100%; aspect-ratio:4/5; object-fit:cover;}
 .hero-badge{
-  position:absolute; left:-18px; bottom:28px; background:#fff; border:1px solid var(--lav-line);
-  border-radius:18px; padding:16px 20px; box-shadow:0 22px 44px -26px rgba(15,23,42,.5);
+  position:absolute; left:-24px; bottom:28px; background:#fff; border:1px solid var(--lav-line);
+  border-radius:18px; padding:16px 20px; box-shadow:0 22px 44px -26px rgba(15,23,42,.5); text-align:left;
 }
 .hero-badge strong{display:block; font-size:26px; line-height:1.15; letter-spacing:-0.03em; color:var(--brand);}
 .hero-badge span{display:block; margin-top:4px; font-size:13.5px; color:var(--ink-2); font-weight:600;}
@@ -207,9 +207,8 @@ button{font-family:inherit;}
 
 /* ---------- responsive ---------- */
 @media (max-width: 980px){
-  .hero-grid, .story-grid, .feature{grid-template-columns:1fr;}
+  .story-grid, .feature{grid-template-columns:1fr;}
   .feature.flip .feature-media{order:0;}
-  .hero-visual{max-width:520px; margin-inline:auto;}
   .story-photo{max-width:440px;}
   .problem-grid, .steps{grid-template-columns:1fr 1fr;}
   .proof-grid{grid-template-columns:1fr 1fr; gap:26px 16px;}
@@ -243,24 +242,24 @@ button{font-family:inherit;}
 
 <!-- ================= HERO ================= -->
 <section class="hero">
-  <div class="wrap hero-grid">
-    <div>
-      <p class="eyebrow">병원 콘텐츠 마케팅 · 리안마케팅</p>
-      <h1>원장님, 블로그 보고<br><em>환자가 내원한 적</em><br>있으신가요?</h1>
-      <p class="hero-sub">원무행정 16년 차, 원무과장 출신이<br>전담 작가와 함께 씁니다.</p>
-      <div class="hero-actions">
-        <a class="btn btn--primary" href="https://lianmarketing.com/diagnosis/">우리 병원 무료 진단 받기 <span aria-hidden="true">→</span></a>
-        <a class="btn btn--ghost" href="#story">이야기 먼저 읽기</a>
-      </div>
-      <ul class="hero-facts" aria-label="리안마케팅 핵심 원칙">
-        <li>전 진료과목 병의원 전문</li>
-        <li>의료법 제56조 준수</li>
-        <li>1지역 1업종 원칙</li>
-      </ul>
+  <div class="wrap hero-inner">
+    <p class="eyebrow">병원 콘텐츠 마케팅 · 리안마케팅</p>
+    <h1>원장님, 블로그 보고<br><em>환자가 내원한 적</em><br>있으신가요?</h1>
+    <p class="hero-sub">원무행정 16년 차, 원무과장 출신이 전담 작가와 함께 씁니다.</p>
+    <div class="hero-actions">
+      <a class="btn btn--primary" href="https://lianmarketing.com/diagnosis/">우리 병원 무료 진단 받기 <span aria-hidden="true">→</span></a>
+      <a class="btn btn--ghost" href="#story">이야기 먼저 읽기</a>
     </div>
+    <ul class="hero-facts" aria-label="리안마케팅 핵심 원칙">
+      <li>전 진료과목 병의원 전문</li>
+      <li>의료법 제56조 준수</li>
+      <li>1지역 1업종 원칙</li>
+    </ul>
+  </div>
+  <div class="wrap">
     <div class="hero-visual">
       <figure class="hero-photo">
-        <img src="/assets/ceo-profile.jpg" alt="리안마케팅 박선신 대표" width="800" height="1000">
+        <img src="/assets/ceo-profile.jpg" alt="리안마케팅 박선신 대표" width="800" height="1067">
       </figure>
       <div class="hero-badge">
         <strong>16년</strong>
