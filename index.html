@@ -834,11 +834,14 @@ button{font-family:inherit;}
   background:var(--navy);color:var(--on-dark);
   padding-block:clamp(64px,8.5vw,116px);
 }
+.section--contact .sec-label{color:var(--gold-bright);}
+.section--contact .sec-label b{color:var(--gold);}
+.section--contact ::selection{background:var(--gold-bright);color:var(--navy);}
 .section--contact::before{
   content:"";position:absolute;inset:0;pointer-events:none;
   background:
     radial-gradient(720px 460px at 92% 0%, rgba(200,169,106,.14) 0%, rgba(200,169,106,0) 64%),
-    radial-gradient(600px 420px at 0% 100%, rgba(125,99,181,.2) 0%, rgba(125,99,181,0) 66%);
+    radial-gradient(600px 420px at 0% 100%, rgba(200,169,106,.09) 0%, rgba(200,169,106,0) 66%);
 }
 .contact-grid{
   position:relative;z-index:1;
@@ -872,7 +875,7 @@ button{font-family:inherit;}
   box-shadow:0 40px 80px -44px rgba(0,0,0,.85);
 }
 .form-card h3{display:flex;align-items:center;gap:10px;font-size:20px;letter-spacing:-0.03em;color:var(--navy);}
-.form-card h3::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--brand);flex:none;}
+.form-card h3::before{content:"";width:8px;height:8px;border-radius:50%;background:#B89552;flex:none;}
 .form-intro{margin-top:6px;font-size:13.5px;color:var(--ink-3);line-height:1.55;}
 .form-intro--lecture{color:var(--navy);font-weight:600;}
 .inquiry-panel .form-intro + .form-intro{margin-top:3px;}
