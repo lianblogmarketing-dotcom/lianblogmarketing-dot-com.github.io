@@ -874,6 +874,34 @@ button{font-family:inherit;}
 .form-card h3{display:flex;align-items:center;gap:10px;font-size:20px;letter-spacing:-0.03em;color:var(--navy);}
 .form-card h3::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--brand);flex:none;}
 .form-intro{margin-top:6px;font-size:13.5px;color:var(--ink-3);line-height:1.55;}
+.form-intro--lecture{color:var(--navy);font-weight:600;}
+.inquiry-panel .form-intro + .form-intro{margin-top:3px;}
+
+/* 문의 탭: 병원 마케팅 문의 / AI 특강 · 출강 문의 */
+.inquiry-tabs{
+  display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:6px;
+  padding:5px;margin-bottom:22px;
+  background:var(--ivory-2);border:1px solid var(--line);border-radius:15px;
+}
+.inquiry-tab{
+  appearance:none;-webkit-appearance:none;
+  display:flex;align-items:center;justify-content:center;
+  min-height:46px;padding:11px 10px;
+  border:1px solid transparent;border-radius:11px;background:transparent;
+  font:inherit;font-size:15px;font-weight:700;letter-spacing:-0.025em;line-height:1.3;
+  color:var(--ink-2);text-align:center;white-space:normal;word-break:keep-all;cursor:pointer;
+  transition:background-color .2s ease, color .2s ease, border-color .2s ease, box-shadow .2s ease;
+}
+.inquiry-tab:hover{color:var(--navy);}
+.inquiry-tab.is-active{
+  background:var(--navy);color:var(--on-dark);border-color:var(--navy);
+  box-shadow:0 12px 24px -18px rgba(15,23,42,.8);
+}
+.inquiry-tab:focus-visible{outline:2px solid var(--gold);outline-offset:2px;}
+.inquiry-panel[hidden]{display:none;}
+.inquiry-panel h3{margin-top:2px;}
+#contact-hospital,#contact-lecture{scroll-margin-top:30px;}
+
 .form-card form{margin-top:18px;display:grid;gap:14px;}
 .field-row{display:grid;grid-template-columns:1fr 1fr;gap:12px;}
 .field{display:flex;flex-direction:column;gap:6px;}
@@ -965,6 +993,13 @@ button{font-family:inherit;}
   .about-photo{position:static;max-width:420px;}
   .faq-intro{position:static;}
 }
+@media (min-width:901px) and (max-width:1120px){
+  .header-inner{gap:10px;}
+  .brand-en{letter-spacing:.18em;}
+  .nav{gap:6px;}
+  .nav a{font-size:13px;}
+  .header-cta{padding:10px 12px;font-size:13.5px;}
+}
 @media (max-width:900px){
   .header-inner{flex-wrap:wrap;gap:0;min-height:0;padding-top:6px;}
   .brand{padding:6px 0 8px;}
@@ -1018,6 +1053,8 @@ button{font-family:inherit;}
   .area-facts{grid-template-columns:1fr;}
   .brand-en{display:none;}
   .contact-card-value{font-size:16px;}
+  .inquiry-tabs{gap:4px;padding:4px;border-radius:13px;margin-bottom:18px;}
+  .inquiry-tab{min-height:44px;padding:10px 6px;font-size:13.5px;border-radius:10px;}
   .footer-bottom{flex-direction:column;align-items:flex-start;gap:4px;}
 }
 @media (max-width:380px){
@@ -1103,7 +1140,8 @@ button{font-family:inherit;}
       <a href="/resources/">무료 자료</a>
       <a href="/blog/">블로그</a>
       <a href="/board/">게시판</a>
-      <a href="#contact">문의</a>
+      <a href="#contact-hospital">마케팅 문의</a>
+      <a href="#contact-lecture">출강 문의</a>
     </nav>
 
     <a class="header-cta" href="/diagnosis/">무료 진단 받기</a>
@@ -1826,78 +1864,166 @@ button{font-family:inherit;}
         </div>
 
         <div class="form-card reveal">
-          <h3>상담 문의 남기기</h3>
-          <p class="form-intro"><span class="opt-req">*</span> 표시는 꼭 필요한 항목입니다. 남겨 주신 내용은 상담 목적으로만 사용합니다.</p>
+          <div class="inquiry-tabs" role="tablist" aria-label="문의 유형">
+            <button class="inquiry-tab is-active" type="button" role="tab" id="contact-hospital" aria-selected="true" aria-controls="panel-hospital" data-tab="hospital">병원 마케팅 문의</button>
+            <button class="inquiry-tab" type="button" role="tab" id="contact-lecture" aria-selected="false" aria-controls="panel-lecture" data-tab="lecture" tabindex="-1">AI 특강 · 출강 문의</button>
+          </div>
 
-          <form id="contact-form" novalidate>
-            <input type="text" name="_honey" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+          <div class="inquiry-panel" id="panel-hospital" role="tabpanel" aria-labelledby="contact-hospital" data-tab-panel="hospital">
+            <h3>상담 문의 남기기</h3>
+            <p class="form-intro"><span class="opt-req">*</span> 표시는 꼭 필요한 항목입니다. 남겨 주신 내용은 상담 목적으로만 사용합니다.</p>
 
-            <div class="field-row">
-              <div class="field">
-                <label for="c-hospital">병원명 <span class="req">*</span></label>
-                <input id="c-hospital" name="hospital" type="text" placeholder="예) 다온의원" autocomplete="organization" required>
-                <span class="err" id="e-c-hospital">병원명을 입력해 주세요.</span>
+            <form id="contact-form" novalidate>
+              <input type="text" name="_honey" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+
+              <div class="field-row">
+                <div class="field">
+                  <label for="c-hospital">병원명 <span class="req">*</span></label>
+                  <input id="c-hospital" name="hospital" type="text" placeholder="예) 다온의원" autocomplete="organization" required>
+                  <span class="err" id="e-c-hospital">병원명을 입력해 주세요.</span>
+                </div>
+                <div class="field">
+                  <label for="c-name">담당자 성함 <span class="req">*</span></label>
+                  <input id="c-name" name="name" type="text" placeholder="예) 김원장" autocomplete="name" required>
+                  <span class="err" id="e-c-name">성함을 입력해 주세요.</span>
+                </div>
               </div>
+
+              <div class="field-row">
+                <div class="field">
+                  <label for="c-phone">연락처 <span class="req">*</span></label>
+                  <input id="c-phone" name="phone" type="tel" inputmode="tel" placeholder="010-0000-0000" autocomplete="tel" required>
+                  <span class="err" id="e-c-phone">연락 가능한 번호를 정확히 입력해 주세요.</span>
+                </div>
+                <div class="field">
+                  <label for="c-dept">진료과목</label>
+                  <select id="c-dept" name="dept">
+                    <option value="">선택해 주세요</option>
+                    <option>정형외과</option>
+                    <option>내과</option>
+                    <option>이비인후과</option>
+                    <option>피부과</option>
+                    <option>치과</option>
+                    <option>한의원</option>
+                    <option>기타</option>
+                  </select>
+                </div>
+              </div>
+
               <div class="field">
-                <label for="c-name">담당자 성함 <span class="req">*</span></label>
-                <input id="c-name" name="name" type="text" placeholder="예) 김원장" autocomplete="name" required>
-                <span class="err" id="e-c-name">성함을 입력해 주세요.</span>
+                <label for="c-msg">관심 서비스 · 문의 내용 <span class="opt">(선택)</span></label>
+                <textarea id="c-msg" name="message" placeholder="관심 있는 서비스(플레이스·블로그·카페 등)나 병원 상황, 궁금한 점을 편하게 적어 주세요."></textarea>
+              </div>
+
+              <label class="consent" id="c-consent-wrap">
+                <input id="c-consent" name="consent" type="checkbox" required>
+                <span>상담을 위한 개인정보(병원명·성함·연락처) 수집·이용에 동의합니다. 상담 목적으로만 사용하며, 목적이 끝나면 지체 없이 파기합니다.</span>
+              </label>
+              <span class="consent-err" id="e-c-consent">동의해 주셔야 문의가 접수됩니다.</span>
+
+              <button class="btn btn-navy btn-block" type="submit" id="c-submit">
+                상담 문의 보내기
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </button>
+              <p class="form-status" id="c-status" role="status" aria-live="polite"></p>
+              <div class="form-fallback" id="c-fallback">
+                <a class="btn btn-navy btn-sm" id="c-mailto" href="mailto:lianblogmarketing@gmail.com">메일로 보내기</a>
+                <button class="btn btn-outline-navy btn-sm" type="button" id="c-copy">내용 복사</button>
+              </div>
+              <p class="form-note">작성 후 제출하시면 바로 접수됩니다. 급하시면 010-6272-5426 으로 연락 주세요.</p>
+            </form>
+
+            <div class="form-done" id="c-done" role="status" aria-live="polite" tabindex="-1">
+              <div class="form-done-ic" aria-hidden="true">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none"><path d="M5 13l4 4 10-10" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </div>
+              <h4>상담 문의가 접수되었습니다</h4>
+              <p>확인 후 남겨 주신 연락처로 연락드리겠습니다.</p>
+              <div class="form-done-sum" id="c-done-sum"></div>
+              <div class="form-done-actions">
+                <button class="btn btn-outline-navy btn-sm" type="button" id="c-reset">새 문의 작성</button>
               </div>
             </div>
+          </div>
 
-            <div class="field-row">
-              <div class="field">
-                <label for="c-phone">연락처 <span class="req">*</span></label>
-                <input id="c-phone" name="phone" type="tel" inputmode="tel" placeholder="010-0000-0000" autocomplete="tel" required>
-                <span class="err" id="e-c-phone">연락 가능한 번호를 정확히 입력해 주세요.</span>
+          <div class="inquiry-panel" id="panel-lecture" role="tabpanel" aria-labelledby="contact-lecture" data-tab-panel="lecture" hidden>
+            <h3>AI 특강 · 출강 문의</h3>
+            <p class="form-intro form-intro--lecture">학교 · 교직원 · 지자체 · 시니어 대상 전국 출강 · 원무행정 16년 차 실무 AI 특강</p>
+            <p class="form-intro"><span class="opt-req">*</span> 표시는 꼭 필요한 항목입니다. 남겨 주신 내용은 상담 목적으로만 사용합니다.</p>
+
+            <form id="lecture-form" novalidate>
+              <input type="text" name="_honey" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+
+              <div class="field-row">
+                <div class="field">
+                  <label for="l-org">기관 · 학교명 <span class="req">*</span></label>
+                  <input id="l-org" name="org" type="text" placeholder="예) ○○초등학교 · ○○구청" autocomplete="organization" required>
+                  <span class="err" id="e-l-org">기관·학교명을 입력해 주세요.</span>
+                </div>
+                <div class="field">
+                  <label for="l-name">담당자 성함 <span class="req">*</span></label>
+                  <input id="l-name" name="name" type="text" placeholder="예) 김선생님" autocomplete="name" required>
+                  <span class="err" id="e-l-name">성함을 입력해 주세요.</span>
+                </div>
               </div>
-              <div class="field">
-                <label for="c-dept">진료과목</label>
-                <select id="c-dept" name="dept">
-                  <option value="">선택해 주세요</option>
-                  <option>정형외과</option>
-                  <option>내과</option>
-                  <option>이비인후과</option>
-                  <option>피부과</option>
-                  <option>치과</option>
-                  <option>한의원</option>
-                  <option>기타</option>
-                </select>
+
+              <div class="field-row">
+                <div class="field">
+                  <label for="l-phone">연락처 <span class="req">*</span></label>
+                  <input id="l-phone" name="phone" type="tel" inputmode="tel" placeholder="010-0000-0000" autocomplete="tel" required>
+                  <span class="err" id="e-l-phone">연락 가능한 번호를 정확히 입력해 주세요.</span>
+                </div>
+                <div class="field">
+                  <label for="l-audience">강의 대상</label>
+                  <select id="l-audience" name="audience">
+                    <option value="">선택해 주세요</option>
+                    <option>초·중·고 학생</option>
+                    <option>교직원 · 교사</option>
+                    <option>지자체 · 시니어</option>
+                    <option>기업 · 소상공인</option>
+                    <option>기타</option>
+                  </select>
+                </div>
               </div>
-            </div>
 
-            <div class="field">
-              <label for="c-msg">문의 내용 <span class="opt">(선택)</span></label>
-              <textarea id="c-msg" name="message" placeholder="병원 상황이나 궁금한 점을 편하게 적어 주세요."></textarea>
-            </div>
+              <div class="field">
+                <label for="l-region">희망 지역 · 일정 <span class="opt">(선택)</span></label>
+                <input id="l-region" name="region" type="text" placeholder="예) ○○ 지역 · 2027년 1월 중, 화요일 오전">
+              </div>
 
-            <label class="consent" id="c-consent-wrap">
-              <input id="c-consent" name="consent" type="checkbox" required>
-              <span>상담을 위한 개인정보(병원명·성함·연락처) 수집·이용에 동의합니다. 상담 목적으로만 사용하며, 목적이 끝나면 지체 없이 파기합니다.</span>
-            </label>
-            <span class="consent-err" id="e-c-consent">동의해 주셔야 문의가 접수됩니다.</span>
+              <div class="field">
+                <label for="l-msg">문의 내용 <span class="opt">(선택)</span></label>
+                <textarea id="l-msg" name="message" placeholder="기관 상황이나 원하시는 강의 주제·실습 내용을 편하게 적어 주세요."></textarea>
+              </div>
 
-            <button class="btn btn-navy btn-block" type="submit" id="c-submit">
-              상담 문의 보내기
-              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg>
-            </button>
-            <p class="form-status" id="c-status" role="status" aria-live="polite"></p>
-            <div class="form-fallback" id="c-fallback">
-              <a class="btn btn-navy btn-sm" id="c-mailto" href="mailto:lianblogmarketing@gmail.com">메일로 보내기</a>
-              <button class="btn btn-outline-navy btn-sm" type="button" id="c-copy">내용 복사</button>
-            </div>
-            <p class="form-note">작성 후 제출하시면 바로 접수됩니다. 급하시면 010-6272-5426 으로 연락 주세요.</p>
-          </form>
+              <label class="consent" id="l-consent-wrap">
+                <input id="l-consent" name="consent" type="checkbox" required>
+                <span>출강 상담을 위한 개인정보(기관·학교명·성함·연락처) 수집·이용에 동의합니다. 상담 목적으로만 사용하며, 목적이 끝나면 지체 없이 파기합니다.</span>
+              </label>
+              <span class="consent-err" id="e-l-consent">동의해 주셔야 문의가 접수됩니다.</span>
 
-          <div class="form-done" id="c-done" role="status" aria-live="polite" tabindex="-1">
-            <div class="form-done-ic" aria-hidden="true">
-              <svg width="22" height="22" viewBox="0 0 24 24" fill="none"><path d="M5 13l4 4 10-10" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
-            </div>
-            <h4>상담 문의가 접수되었습니다</h4>
-            <p>확인 후 남겨 주신 연락처로 연락드리겠습니다.</p>
-            <div class="form-done-sum" id="c-done-sum"></div>
-            <div class="form-done-actions">
-              <button class="btn btn-outline-navy btn-sm" type="button" id="c-reset">새 문의 작성</button>
+              <button class="btn btn-navy btn-block" type="submit" id="l-submit">
+                출강 문의 보내기
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </button>
+              <p class="form-status" id="l-status" role="status" aria-live="polite"></p>
+              <div class="form-fallback" id="l-fallback">
+                <a class="btn btn-navy btn-sm" id="l-mailto" href="mailto:lianblogmarketing@gmail.com">메일로 보내기</a>
+                <button class="btn btn-outline-navy btn-sm" type="button" id="l-copy">내용 복사</button>
+              </div>
+              <p class="form-note">작성 후 제출하시면 바로 접수됩니다. 급하시면 010-6272-5426 으로 연락 주세요.</p>
+            </form>
+
+            <div class="form-done" id="l-done" role="status" aria-live="polite" tabindex="-1">
+              <div class="form-done-ic" aria-hidden="true">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none"><path d="M5 13l4 4 10-10" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </div>
+              <h4>출강 문의가 접수되었습니다</h4>
+              <p>확인 후 남겨 주신 연락처로 연락드리겠습니다.</p>
+              <div class="form-done-sum" id="l-done-sum"></div>
+              <div class="form-done-actions">
+                <button class="btn btn-outline-navy btn-sm" type="button" id="l-reset">새 문의 작성</button>
+              </div>
             </div>
           </div>
         </div>
@@ -1941,7 +2067,8 @@ button{font-family:inherit;}
       <a href="/diagnosis/">무료 진단</a>
       <a href="/blog/">블로그</a>
       <a href="/board/">게시판</a>
-      <a href="#contact">문의하기</a>
+      <a href="#contact-hospital">마케팅 문의</a>
+      <a href="#contact-lecture">출강 문의</a>
     </nav>
 
     <div class="footer-bottom">
@@ -1972,6 +2099,7 @@ button{font-family:inherit;}
   var navLinks = Array.prototype.slice.call(document.querySelectorAll('.nav a[href^="#"]'));
   var spyIds = ['home', 'strengths', 'about', 'services', 'pricing', 'blog', 'faq', 'contact'];
   var spySections = spyIds.map(function (id) { return document.getElementById(id); });
+  var activeContactTab = 'hospital';
 
   function updateNavSpy() {
     if (!navLinks.length) return;
@@ -1988,7 +2116,10 @@ button{font-family:inherit;}
       current = 'contact';
     }
     navLinks.forEach(function (a) {
-      var active = a.getAttribute('href') === '#' + current;
+      var href = a.getAttribute('href');
+      var active = href === '#' + current;
+      /* 문의 섹션에서는 현재 열린 문의 탭(병원 마케팅 / AI 출강)을 활성으로 */
+      if (current === 'contact') active = href === '#contact-' + activeContactTab;
       a.classList.toggle('is-active', active);
       if (active) a.setAttribute('aria-current', 'location');
       else a.removeAttribute('aria-current');
@@ -2067,30 +2198,90 @@ button{font-family:inherit;}
     });
   });
 
-  /* ---------- 상담 문의 폼: 검증 + FormSubmit AJAX + 메일 대체 ---------- */
-  var form = document.getElementById('contact-form');
-  if (form) {
-    var ENDPOINT = 'https://formsubmit.co/ajax/lianblogmarketing@gmail.com';
-    var SEND_TIMEOUT_MS = 15000;
-    var MAIL_TO = 'lianblogmarketing@gmail.com';
-    var submitBtn = document.getElementById('c-submit');
+  /* ---------- 문의 탭: 병원 마케팅 문의 / AI 특강 · 출강 문의 ---------- */
+  var contactTabs = Array.prototype.slice.call(document.querySelectorAll('.inquiry-tab[data-tab]'));
+  var contactPanels = Array.prototype.slice.call(document.querySelectorAll('.inquiry-panel[data-tab-panel]'));
+  var contactTabIds = { hospital: 'contact-hospital', lecture: 'contact-lecture' };
+
+  function setContactTab(key, opts) {
+    opts = opts || {};
+    if (!contactTabIds[key] || !contactTabs.length) return;
+    contactTabs.forEach(function (tab) {
+      var on = tab.getAttribute('data-tab') === key;
+      tab.classList.toggle('is-active', on);
+      tab.setAttribute('aria-selected', on ? 'true' : 'false');
+      tab.tabIndex = on ? 0 : -1;
+    });
+    contactPanels.forEach(function (panel) {
+      panel.hidden = panel.getAttribute('data-tab-panel') !== key;
+    });
+    activeContactTab = key;
+    if (opts.updateHash && window.history && window.history.replaceState) {
+      var hash = '#' + contactTabIds[key];
+      if (window.location.hash !== hash) {
+        try { window.history.replaceState(null, '', hash); } catch (err) {}
+      }
+    }
+    updateNavSpy();
+  }
+
+  function syncContactTabFromHash() {
+    var h = window.location.hash;
+    if (h === '#contact-lecture') setContactTab('lecture');
+    else if (h === '#contact-hospital') setContactTab('hospital');
+  }
+
+  if (contactTabs.length && contactPanels.length) {
+    contactTabs.forEach(function (tab, i) {
+      tab.addEventListener('click', function () {
+        setContactTab(tab.getAttribute('data-tab'), { updateHash: true });
+      });
+      tab.addEventListener('keydown', function (e) {
+        var k = e.key;
+        if (k !== 'ArrowLeft' && k !== 'ArrowRight' && k !== 'Home' && k !== 'End') return;
+        e.preventDefault();
+        var next = i;
+        if (k === 'ArrowRight') next = (i + 1) % contactTabs.length;
+        else if (k === 'ArrowLeft') next = (i - 1 + contactTabs.length) % contactTabs.length;
+        else if (k === 'Home') next = 0;
+        else if (k === 'End') next = contactTabs.length - 1;
+        var target = contactTabs[next];
+        setContactTab(target.getAttribute('data-tab'), { updateHash: true });
+        target.focus();
+      });
+    });
+    syncContactTabFromHash();
+    window.addEventListener('hashchange', syncContactTabFromHash);
+  }
+
+  /* ---------- 문의 폼: 검증 + FormSubmit AJAX + 메일 대체 (병원 마케팅 / AI 출강 공통) ---------- */
+  var INQUIRY_ENDPOINT = 'https://formsubmit.co/ajax/lianblogmarketing@gmail.com';
+  var INQUIRY_TIMEOUT_MS = 15000;
+  var INQUIRY_MAIL_TO = 'lianblogmarketing@gmail.com';
+  var INQUIRY_PHONE_RE = /^0\d{1,2}-?\d{3,4}-?\d{4}$/;
+
+  function setupInquiryForm(cfg) {
+    var form = document.getElementById(cfg.formId);
+    if (!form) return;
+    var submitBtn = document.getElementById(cfg.submitId);
     var submitBtnHTML = submitBtn.innerHTML;
-    var statusEl = document.getElementById('c-status');
-    var fallbackEl = document.getElementById('c-fallback');
-    var mailLink = document.getElementById('c-mailto');
-    var copyBtn = document.getElementById('c-copy');
-    var doneEl = document.getElementById('c-done');
-    var doneSum = document.getElementById('c-done-sum');
-    var resetBtn = document.getElementById('c-reset');
-    var consent = document.getElementById('c-consent');
-    var consentWrap = document.getElementById('c-consent-wrap');
+    var statusEl = document.getElementById(cfg.statusId);
+    var fallbackEl = document.getElementById(cfg.fallbackId);
+    var mailLink = document.getElementById(cfg.mailtoId);
+    var copyBtn = document.getElementById(cfg.copyId);
+    var doneEl = document.getElementById(cfg.doneId);
+    var doneSum = document.getElementById(cfg.doneSumId);
+    var resetBtn = document.getElementById(cfg.resetId);
+    var consent = document.getElementById(cfg.consentId);
+    var consentWrap = document.getElementById(cfg.consentWrapId);
+    var consentErr = document.getElementById(cfg.consentErrId);
     var isSending = false;
     var lastInquiryText = '';
 
     var rules = [
-      { id: 'c-hospital', test: function (v) { return v.trim().length > 0; } },
-      { id: 'c-name', test: function (v) { return v.trim().length > 0; } },
-      { id: 'c-phone', test: function (v) { return /^0\d{1,2}-?\d{3,4}-?\d{4}$/.test(v.replace(/\s/g, '')); } }
+      { id: cfg.fieldIds.org, test: function (v) { return v.trim().length > 0; } },
+      { id: cfg.fieldIds.name, test: function (v) { return v.trim().length > 0; } },
+      { id: cfg.fieldIds.phone, test: function (v) { return INQUIRY_PHONE_RE.test(v.replace(/\s/g, '')); } }
     ];
 
     function fieldBox(el) { return el.closest ? el.closest('.field') : el.parentNode; }
@@ -2110,25 +2301,21 @@ button{font-family:inherit;}
     consent.addEventListener('change', function () {
       if (consent.checked) {
         consentWrap.classList.remove('has-error');
-        document.getElementById('e-c-consent').style.display = 'none';
+        consentErr.style.display = 'none';
       }
     });
 
     function readInquiry() {
-      return {
-        hospital: document.getElementById('c-hospital').value.trim(),
-        name: document.getElementById('c-name').value.trim(),
-        phone: document.getElementById('c-phone').value.trim(),
-        dept: document.getElementById('c-dept').value,
-        message: document.getElementById('c-msg').value.trim()
-      };
+      var d = {};
+      Object.keys(cfg.fieldIds).forEach(function (k) {
+        var el = document.getElementById(cfg.fieldIds[k]);
+        d[k] = el ? el.value.trim() : '';
+      });
+      return d;
     }
 
     function inquiryRows(d) {
-      var rows = [['병원명', d.hospital], ['담당자', d.name], ['연락처', d.phone]];
-      if (d.dept) rows.push(['진료과목', d.dept]);
-      if (d.message) rows.push(['문의 내용', d.message]);
-      return rows;
+      return cfg.summaryRows(d).filter(function (r) { return r[1]; });
     }
 
     function inquiryPlainText(d) {
@@ -2150,16 +2337,16 @@ button{font-family:inherit;}
     }
 
     function buildMailto(d) {
-      var subject = '[리안마케팅 상담 문의] ' + d.hospital + ' / ' + d.name;
+      var subject = cfg.mailTitle + ' - ' + d.org + ' / ' + d.name;
       var body = [
-        '리안마케팅 상담 문의',
+        cfg.mailHeading,
         '',
         inquiryPlainText(d),
         '',
-        '위 내용으로 상담 문의를 드립니다.',
+        cfg.mailClosing,
         '(lianmarketing.com 문의 폼 작성 내용)'
       ].join('\n');
-      return 'mailto:' + MAIL_TO + '?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body);
+      return 'mailto:' + INQUIRY_MAIL_TO + '?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body);
     }
 
     function legacyCopy(text) {
@@ -2202,24 +2389,20 @@ button{font-family:inherit;}
 
     function buildPayload(d) {
       var payload = {
-        _subject: '[리안마케팅 상담 문의] ' + d.hospital + ' / ' + d.name,
+        _subject: cfg.mailTitle,
         _template: 'table',
         _captcha: 'false',
-        _honey: '',
-        '병원명': d.hospital,
-        '담당자 성함': d.name,
-        '연락처': d.phone
+        _honey: ''
       };
-      if (d.dept) payload['진료과목'] = d.dept;
-      if (d.message) payload['문의 내용'] = d.message;
+      cfg.payloadRows(d).forEach(function (r) { payload[r[0]] = r[1]; });
       payload['개인정보 수집·이용 동의'] = '동의함';
-      payload['접수 경로'] = 'lianmarketing.com/#contact';
+      payload['접수 경로'] = cfg.path;
       return payload;
     }
 
     function sendInquiry(d) {
       var ctrl = (typeof AbortController !== 'undefined') ? new AbortController() : null;
-      var timer = ctrl ? window.setTimeout(function () { ctrl.abort(); }, SEND_TIMEOUT_MS) : null;
+      var timer = ctrl ? window.setTimeout(function () { ctrl.abort(); }, INQUIRY_TIMEOUT_MS) : null;
       var opts = {
         method: 'POST',
         headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
@@ -2227,7 +2410,7 @@ button{font-family:inherit;}
       };
       if (ctrl) opts.signal = ctrl.signal;
 
-      return fetch(ENDPOINT, opts).then(function (res) {
+      return fetch(INQUIRY_ENDPOINT, opts).then(function (res) {
         if (timer) window.clearTimeout(timer);
         if (!res.ok) throw new Error('HTTP ' + res.status);
         return res.json();
@@ -2260,11 +2443,11 @@ button{font-family:inherit;}
 
       if (!consent.checked) {
         consentWrap.classList.add('has-error');
-        document.getElementById('e-c-consent').style.display = 'block';
+        consentErr.style.display = 'block';
         if (!firstBad) firstBad = consent;
       } else {
         consentWrap.classList.remove('has-error');
-        document.getElementById('e-c-consent').style.display = 'none';
+        consentErr.style.display = 'none';
       }
 
       if (firstBad) { firstBad.focus(); return; }
@@ -2310,11 +2493,79 @@ button{font-family:inherit;}
       statusEl.classList.remove('is-error');
       statusEl.textContent = '';
       consentWrap.classList.remove('has-error');
-      document.getElementById('e-c-consent').style.display = 'none';
-      var hospital = document.getElementById('c-hospital');
-      if (hospital) hospital.focus();
+      consentErr.style.display = 'none';
+      var firstField = document.getElementById(cfg.fieldIds.org);
+      if (firstField) firstField.focus();
     });
   }
+
+  /* 탭 1: 병원 마케팅 문의 */
+  setupInquiryForm({
+    formId: 'contact-form',
+    submitId: 'c-submit',
+    statusId: 'c-status',
+    fallbackId: 'c-fallback',
+    mailtoId: 'c-mailto',
+    copyId: 'c-copy',
+    doneId: 'c-done',
+    doneSumId: 'c-done-sum',
+    resetId: 'c-reset',
+    consentId: 'c-consent',
+    consentWrapId: 'c-consent-wrap',
+    consentErrId: 'e-c-consent',
+    fieldIds: { org: 'c-hospital', name: 'c-name', phone: 'c-phone', dept: 'c-dept', message: 'c-msg' },
+    mailTitle: '[리안마케팅 홈페이지] 병원 마케팅 문의',
+    mailHeading: '리안마케팅 병원 마케팅 문의',
+    mailClosing: '위 내용으로 병원 마케팅 문의를 드립니다.',
+    path: 'lianmarketing.com/#contact-hospital',
+    summaryRows: function (d) {
+      var rows = [['병원명', d.org], ['담당자', d.name], ['연락처', d.phone]];
+      if (d.dept) rows.push(['진료과목', d.dept]);
+      if (d.message) rows.push(['문의 내용', d.message]);
+      return rows;
+    },
+    payloadRows: function (d) {
+      var rows = [['문의 유형', '병원 마케팅 문의'], ['병원명', d.org], ['담당자 성함', d.name], ['연락처', d.phone]];
+      if (d.dept) rows.push(['진료과목', d.dept]);
+      if (d.message) rows.push(['관심 서비스 · 문의 내용', d.message]);
+      return rows;
+    }
+  });
+
+  /* 탭 2: AI 특강 · 출강 문의 */
+  setupInquiryForm({
+    formId: 'lecture-form',
+    submitId: 'l-submit',
+    statusId: 'l-status',
+    fallbackId: 'l-fallback',
+    mailtoId: 'l-mailto',
+    copyId: 'l-copy',
+    doneId: 'l-done',
+    doneSumId: 'l-done-sum',
+    resetId: 'l-reset',
+    consentId: 'l-consent',
+    consentWrapId: 'l-consent-wrap',
+    consentErrId: 'e-l-consent',
+    fieldIds: { org: 'l-org', name: 'l-name', phone: 'l-phone', audience: 'l-audience', region: 'l-region', message: 'l-msg' },
+    mailTitle: '[리안마케팅 홈페이지] AI 출강 문의',
+    mailHeading: '리안마케팅 AI 특강 · 출강 문의',
+    mailClosing: '위 내용으로 AI 특강 · 출강 문의를 드립니다.',
+    path: 'lianmarketing.com/#contact-lecture',
+    summaryRows: function (d) {
+      var rows = [['기관·학교명', d.org], ['담당자', d.name], ['연락처', d.phone]];
+      if (d.audience) rows.push(['강의 대상', d.audience]);
+      if (d.region) rows.push(['희망 지역·일정', d.region]);
+      if (d.message) rows.push(['문의 내용', d.message]);
+      return rows;
+    },
+    payloadRows: function (d) {
+      var rows = [['문의 유형', 'AI 특강 · 출강 문의'], ['기관 · 학교명', d.org], ['담당자 성함', d.name], ['연락처', d.phone]];
+      if (d.audience) rows.push(['강의 대상', d.audience]);
+      if (d.region) rows.push(['희망 지역 · 일정', d.region]);
+      if (d.message) rows.push(['문의 내용', d.message]);
+      return rows;
+    }
+  });
 })();
 </script>
 </body>
