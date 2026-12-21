@@ -410,9 +410,8 @@
 
   /* Supabase 프로젝트: lianmarketing-board (Northeast Asia · Seoul)
      브라우저에는 publishable(anon) 키만 사용합니다. RLS로 SELECT·INSERT만 허용됩니다. */
-  var SUPABASE_URL = 'https://etoezvnvtmytncgggrap.supabase.co';
+  var API_URL = 'https://etoezvnvtmytncgggrap.supabase.co/rest/v1/board_posts';
   var SUPABASE_KEY = 'sb_publishable_GI5264G_Q09A8xE7uqBBvg_TJyhEXk9';
-  var TABLE = '/rest/v1/board_posts';
   var HEADERS = {
     'apikey': SUPABASE_KEY,
     'Authorization': 'Bearer ' + SUPABASE_KEY,
@@ -547,7 +546,7 @@
     listEl.setAttribute('aria-busy', 'true');
     showState('게시글을 불러오는 중입니다', '잠시만 기다려 주세요.', false);
 
-    var url = SUPABASE_URL + TABLE +
+    var url = API_URL +
       '?select=id,category,title,author,hospital_type,content,created_at' +
       '&order=created_at.desc&limit=100';
 
@@ -610,7 +609,7 @@
     submitEl.disabled = true;
     setMsg('등록 중…', true);
 
-    fetch(SUPABASE_URL + TABLE, {
+    fetch(API_URL, {
       method: 'POST',
       headers: {
         'apikey': SUPABASE_KEY,
