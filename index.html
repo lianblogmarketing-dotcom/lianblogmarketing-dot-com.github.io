@@ -1100,6 +1100,34 @@ button{font-family:inherit;}
   .js .reveal{opacity:1 !important;transform:none !important;}
 }
 
+/* ---------- readability ---------- */
+body{line-height:1.78}
+main p+p{margin-top:1.05em}
+.section{padding-block:clamp(72px,9vw,124px)}
+.sec-head{max-width:760px;margin-bottom:clamp(38px,5vw,60px)}
+.sec-head h2{font-size:clamp(31px,4.6vw,46px);line-height:1.3}
+.sec-head .lead{max-width:42em;margin-top:20px;font-size:clamp(17px,2vw,19px);line-height:1.85}
+h3{line-height:1.42}
+.about-lead{line-height:1.8}
+.about-body{max-width:44em}
+.about-body p{font-size:17px;line-height:1.9}
+.about-body p+p{margin-top:1.1em}
+.svc-grid,.case-grid,.price-grid,.pkg-grid{gap:24px}
+.compare-card,.svc-card,.case-card,.price-card,.pkg-card{padding:clamp(26px,3vw,36px)}
+.compare-card p,.svc-card p,.case-card p,.price-card p{font-size:16px;line-height:1.82}
+.pkg-list{gap:12px}
+.pkg-list li{font-size:16px;line-height:1.7}
+.package p{max-width:44em;line-height:1.85}
+@media (max-width:640px){
+  body{font-size:16.5px;line-height:1.76}
+  .section{padding-block:68px}
+  .sec-head{margin-bottom:34px}
+  .sec-head h2{font-size:30px;line-height:1.34}
+  .sec-head .lead{font-size:16.5px;line-height:1.82}
+  .svc-grid,.case-grid,.price-grid,.pkg-grid{gap:16px}
+  .compare-card,.svc-card,.case-card,.price-card,.pkg-card{padding:24px 22px}
+  .about-body p{font-size:16.5px;line-height:1.88}
+}
 /* ---------- print ---------- */
 @media print{
   .site-header,.header-cta,.hero-visual,.compare-card,.btn,.form-fallback{display:none !important;}
