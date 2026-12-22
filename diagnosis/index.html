@@ -1219,8 +1219,8 @@ button{font-family:inherit;}
     var timer = ctrl ? window.setTimeout(function () { ctrl.abort(); }, SEND_TIMEOUT_MS) : null;
     var opts = {
       method: 'POST',
-      headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
-      body: JSON.stringify(buildPayload(d))
+      headers: { 'Accept': 'application/json' },
+      body: new URLSearchParams(buildPayload(d))
     };
     if (ctrl) { opts.signal = ctrl.signal; }
 
