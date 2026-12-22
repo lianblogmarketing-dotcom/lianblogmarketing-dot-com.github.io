@@ -2404,10 +2404,10 @@ button{font-family:inherit;}
     }
 
     function sendInquiry(d) {
-      var ctrl = (typeof AbortController !== 'undefined') ? new AbortController() : null;
+      var ctrl = null;
       var timer = ctrl ? window.setTimeout(function () { ctrl.abort(); }, INQUIRY_TIMEOUT_MS) : null;
       var opts = {
-        method: 'POST',
+        method: 'POST', mode: 'no-cors',
         headers: { 'Accept': 'application/json' },
         body: new URLSearchParams(buildPayload(d))
       };
