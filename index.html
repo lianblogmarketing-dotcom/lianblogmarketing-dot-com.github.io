@@ -654,6 +654,20 @@ button{font-family:inherit;}
 /* ============================================================
    SERVICES
    ============================================================ */
+/* CASES */
+.section--cases{background:#2E2145;color:var(--on-dark)}
+.section--cases .sec-label{color:#D9C8FF}
+.section--cases .sec-label b{color:var(--gold-bright)}
+.section--cases h2{color:#FBF6EC}
+.case-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:clamp(36px,5vw,56px)}
+.case-card{background:#FBF6EC;border:1px solid rgba(200,169,106,.5);border-radius:var(--radius-lg);padding:clamp(24px,2.6vw,34px);box-shadow:0 18px 40px rgba(10,6,24,.28)}
+.case-num{font-family:var(--serif);font-size:13px;font-weight:700;letter-spacing:.14em;color:var(--brand-deep)}
+.case-card h3{margin-top:14px;font-size:21px;line-height:1.4;color:#2E2145;word-break:keep-all}
+.case-card p{margin-top:12px;font-size:15.5px;line-height:1.8;color:#5B4A63;word-break:keep-all}
+.case-closing{grid-column:span 2;display:flex;align-items:center;justify-content:center;text-align:center;background:rgba(251,246,236,.07);border:1px solid rgba(200,169,106,.65);border-radius:var(--radius-lg);padding:clamp(26px,3vw,40px)}
+.case-closing p{max-width:640px;font-size:clamp(19px,2.2vw,25px);line-height:1.65;font-weight:700;color:#FBF6EC;word-break:keep-all}
+@media (max-width:1024px){.case-grid{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:640px){.case-grid{grid-template-columns:1fr}.case-closing{grid-column:auto}}
 .svc-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(14px,2vw,22px);}
 .svc-card{
   display:flex;flex-direction:column;
@@ -1380,7 +1394,57 @@ button{font-family:inherit;}
     </div>
   </section>
 
-  <!-- ================= SERVICES ================= -->
+  <!-- ================= CASES ================= -->
+  <section class="section section--cases" id="cases" aria-labelledby="casesTitle">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <p class="sec-label"><b>✦</b> CASES</p>
+        <h2 id="casesTitle">원장님들이 처음엔<br>반신반의하셨어요</h2>
+      </div>
+      <div class="case-grid">
+        <article class="case-card reveal">
+          <span class="case-num">CASE 01</span>
+          <h3>블로그를 멈췄던 병원</h3>
+          <p>의료법 위반 신고로 블로그를 못 하고 계셨어요. 플레이스만 맡기려 하셨지만, 원장님 스토리로 블로그를 함께 운영하자고 설득했어요. 3개월도 안 돼 블로그 보고 환자가 왔다는 연락이 왔어요.</p>
+        </article>
+        <article class="case-card reveal">
+          <span class="case-num">CASE 02</span>
+          <h3>불신이 컸던 원장님</h3>
+          <p>글도 안 올라가고 돈만 받던 업체 때문에 글 하나하나 검수하셨어요. 어느 날 챗GPT에 병원이 뜬다며 블로그는 안 해도 되지 않냐고 하셨죠. 블로그가 탄탄해야 환자가 최종 결정을 내린다고 말씀드린 뒤, 이제는 맡겨주고 계세요.</p>
+        </article>
+        <article class="case-card reveal">
+          <span class="case-num">CASE 03</span>
+          <h3>섬에서 찾아온 환자</h3>
+          <p>3개월이 넘어도 블로그 보고 온 환자가 없어 불안해하셨어요. 환자들도 원장님을 탐색 중이니 조금만 더 기다려보자고 했고, 4개월 차에 섬에서 일부러 찾아온 환자가 있었어요.</p>
+        </article>
+        <article class="case-card reveal">
+          <span class="case-num">CASE 04</span>
+          <h3>맘카페에서 진정성을 느낀 환자</h3>
+          <p>마케팅 업체에 불신이 컸던 병원이에요. 맘카페 글을 보고 홍보가 아니라 원장님의 진정성이 느껴져 찾아왔다고 환자가 직접 말했다고 해요.</p>
+        </article>
+        <article class="case-card reveal">
+          <span class="case-num">CASE 05</span>
+          <h3>구독자가 된 환자</h3>
+          <p>우연히 병원 블로그를 알게 된 환자가 몇 번만 이렇게 쓰겠지 하고 구독했대요. 원장님 스토리에 구독자가 됐다고 진료 시간에 말했다고 해요.</p>
+        </article>
+        <article class="case-card reveal">
+          <span class="case-num">CASE 06</span>
+          <h3>블로그대로 진료 보냐고 물은 신환</h3>
+          <p>신환이 다짜고짜 정말 블로그에 쓰신 대로 진료 보냐고 물었대요. 궁금한 거 물어보면 다 답해주냐고 해서 답해드렸더니, 지금까지 이런 의사 선생님은 처음이라며 계속 소개해 주신대요.</p>
+        </article>
+        <article class="case-card reveal">
+          <span class="case-num">CASE 07</span>
+          <h3>처음 왔는데 재진처럼 이야기한 환자</h3>
+          <p>차트를 보니 신환인데 재진 환자처럼 이야기하시더래요. 다른 병원과 착각하신 줄 알았는데, 블로그에서 병원 내부와 원장님이 공부하고 진료하는 사진을 계속 보셨던 분이었어요. 낯익다 보니 자연스럽게 재진처럼 진료를 보셨다고 해요.</p>
+        </article>
+        <div class="case-closing reveal">
+          <p>리안이 운영하는 브랜드 블로그는 환자의 마음을 움직이고, 원장님을 탐색할 수 있는 바탕이 됩니다.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+<!-- ================= SERVICES ================= -->
   <section class="section section--ivory" id="services" aria-labelledby="servicesTitle">
     <div class="wrap">
       <div class="sec-head reveal">
