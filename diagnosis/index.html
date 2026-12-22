@@ -1049,7 +1049,7 @@ button{font-family:inherit;}
 
   /* 접수 메일을 받는 주소 (FormSubmit AJAX 엔드포인트) */
   var ENDPOINT = 'https://formsubmit.co/ajax/lianblogmarketing@gmail.com';
-  var SEND_TIMEOUT_MS = 15000;
+  var SEND_TIMEOUT_MS = 60000;
 
   var rules = [
     { id: 'f-hospital', err: 'e-hospital', test: function (v) { return v.trim().length > 0; } },
