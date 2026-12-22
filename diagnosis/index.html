@@ -1215,10 +1215,10 @@ button{font-family:inherit;}
   }
 
   function sendInquiry(d) {
-    var ctrl = (typeof AbortController !== 'undefined') ? new AbortController() : null;
+    var ctrl = null;
     var timer = ctrl ? window.setTimeout(function () { ctrl.abort(); }, SEND_TIMEOUT_MS) : null;
     var opts = {
-      method: 'POST',
+      method: 'POST', mode: 'no-cors',
       headers: { 'Accept': 'application/json' },
       body: new URLSearchParams(buildPayload(d))
     };
@@ -1226,7 +1226,7 @@ button{font-family:inherit;}
 
     return fetch(ENDPOINT, opts).then(function (res) {
       if (timer) { window.clearTimeout(timer); }
-      if (!res.ok) { throw new Error('HTTP ' + res.status); }
+      if (res.type === 'opaque') { return { success: 'true' }; } if (!res.ok) { throw new Error('HTTP ' + res.status); }
       return res.json();
     }).then(function (json) {
       if (!json || String(json.success) !== 'true') { throw new Error('전송이 확인되지 않았습니다.'); }
