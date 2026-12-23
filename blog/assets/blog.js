@@ -18,6 +18,19 @@
     navBar.scrollLeft = Math.max(0, navDelta);
   }
 
+  /* 가로 스크롤이 더 남아 있을 때만 오른쪽 페이드 */
+  function updateNavFade() {
+    if (!navBar) return;
+    var overflow = navBar.scrollWidth > navBar.clientWidth + 1;
+    navBar.classList.toggle('is-scrollable', overflow);
+    navBar.classList.toggle('is-at-end', overflow && (navBar.scrollLeft + navBar.clientWidth) >= navBar.scrollWidth - 2);
+  }
+  updateNavFade();
+  if (navBar) navBar.addEventListener('scroll', updateNavFade, { passive: true });
+  window.addEventListener('resize', updateNavFade, { passive: true });
+  window.addEventListener('load', updateNavFade);
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(updateNavFade);
+
   /* 블로그 목록: 카테고리 필터 */
   var filterBar = document.getElementById('filterBar');
   var cards = Array.prototype.slice.call(document.querySelectorAll('.post-grid .post-card'));
