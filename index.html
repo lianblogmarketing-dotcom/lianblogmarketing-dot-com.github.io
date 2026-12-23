@@ -474,15 +474,6 @@ button{font-family:inherit;}
   content:"";position:absolute;inset:0;pointer-events:none;
   background:linear-gradient(180deg,rgba(15,23,42,0) 52%,rgba(15,23,42,.62) 100%);
 }
-.hero-photo-cap{
-  position:absolute;left:16px;top:16px;z-index:1;
-  display:inline-flex;align-items:center;gap:8px;
-  font-size:11px;letter-spacing:.16em;font-weight:700;color:var(--on-dark);
-  background:rgba(15,23,42,.62);border:1px solid rgba(246,242,233,.22);
-  padding:7px 12px;border-radius:999px;
-  -webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);
-}
-.hero-photo-cap b{font-family:var(--serif);font-weight:600;letter-spacing:.16em;color:var(--gold-bright);}
 
 .compare-card{
   position:relative;z-index:2;
@@ -743,15 +734,32 @@ button{font-family:inherit;}
 .price-note::before{content:"";flex:none;width:7px;height:7px;border-radius:50%;background:var(--gold);margin-top:.58em;}
 
 .pkg-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:0}
-.pkg-card{background:#FBF6EC;border:1px solid rgba(200,169,106,.55);border-radius:var(--radius-lg);padding:clamp(24px,2.6vw,32px)}
+.pkg-card{display:flex;flex-direction:column;background:#FBF6EC;border:1px solid rgba(200,169,106,.55);border-radius:var(--radius-lg);padding:clamp(24px,2.6vw,32px)}
 .pkg-card--master{background:#2E2145;border-color:rgba(200,169,106,.7)}
 .pkg-name{font-family:var(--serif);font-size:22px;font-weight:700;color:var(--navy)}
 .pkg-card--master .pkg-name{color:#FBF6EC}
-.pkg-list{margin:18px 0 0;padding:0;list-style:none;display:grid;gap:10px}
+.pkg-for{margin-top:10px;font-size:15.5px;font-weight:700;line-height:1.5;letter-spacing:-0.02em;color:var(--navy);word-break:keep-all}
+.pkg-for span{display:block;width:fit-content;margin-bottom:5px;font-size:11px;font-weight:700;letter-spacing:.06em;line-height:1.4;color:var(--gold-deep);border:1px solid rgba(200,169,106,.5);background:rgba(200,169,106,.1);border-radius:999px;padding:2px 8px}
+.pkg-card--master .pkg-for{color:#FBF6EC}
+.pkg-card--master .pkg-for span{color:var(--gold-bright);border-color:rgba(231,206,151,.45);background:rgba(231,206,151,.1)}
+.pkg-list{margin:16px 0 22px;padding:16px 0 0;list-style:none;display:grid;gap:10px;border-top:1px solid rgba(200,169,106,.3)}
+.pkg-card--master .pkg-list{border-top-color:rgba(246,242,233,.18)}
 .pkg-list li{display:flex;gap:8px;align-items:flex-start;font-size:15.5px;line-height:1.6;color:var(--ink-2);word-break:keep-all}
 .pkg-list li::before{content:"✓";color:var(--brand-deep);font-weight:700}
 .pkg-card--master .pkg-list li{color:rgba(251,246,236,.88)}
 .pkg-card--master .pkg-list li::before{color:var(--gold-bright)}
+.pkg-cta{
+  margin-top:auto;display:inline-flex;align-items:center;justify-content:center;gap:8px;
+  width:100%;padding:13px 18px;border-radius:999px;
+  font-size:15.5px;font-weight:700;letter-spacing:-0.02em;line-height:1.2;
+  background:var(--navy);color:#fff;
+  transition:background-color .22s ease, transform .22s ease, box-shadow .22s ease;
+}
+.pkg-cta svg{flex:none;transition:transform .22s ease}
+.pkg-cta:hover{background:var(--navy-3);transform:translateY(-1px)}
+.pkg-cta:hover svg{transform:translateX(2px)}
+.pkg-card--master .pkg-cta{background:linear-gradient(180deg,#EFD9A7 0%,#CBA96A 100%);color:#141A2B;box-shadow:0 18px 34px -22px rgba(0,0,0,.75)}
+.pkg-card--master .pkg-cta:hover{background:linear-gradient(180deg,#F3E0B4 0%,#D2B176 100%)}
 @media (max-width:880px){.pkg-grid{grid-template-columns:1fr}}
 .package{
   margin-top:clamp(20px,2.6vw,28px);
@@ -1253,7 +1261,6 @@ h3{line-height:1.42}
         <div class="hero-visual">
           <figure class="hero-photo">
             <img src="/assets/office-laptop-closeup.jpg" width="1086" height="1448" alt="리안마케팅 작업실 책상 위 노트북 — 네이버 화면이 열려 있고 머그컵과 수첩, 펜꽂이가 놓인 자리" decoding="async">
-            <figcaption class="hero-photo-cap"><b>WORKSPACE</b> 리안마케팅 작업실 · 인천</figcaption>
           </figure>
 
           <aside class="compare-card" aria-label="원고 비교 예시">
@@ -1603,22 +1610,36 @@ h3{line-height:1.42}
       <div class="pkg-grid">
         <article class="pkg-card reveal">
           <h3 class="pkg-name">시작 패키지</h3>
+          <p class="pkg-for"><span>추천 대상</span>처음 채널을 정리하는 병원</p>
           <ul class="pkg-list">
             <li>블로그 4편</li>
             <li>카페 바이럴 2편</li>
             <li>플레이스 관리</li>
+            <li>주간 보고</li>
           </ul>
+          <a class="pkg-cta" href="#contact-hospital" aria-label="시작 패키지 상담하기">
+            상담하기
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </a>
         </article>
         <article class="pkg-card reveal">
           <h3 class="pkg-name">성장 패키지</h3>
+          <p class="pkg-for"><span>추천 대상</span>신규 환자 유입을 본격 키우는 병원</p>
           <ul class="pkg-list">
             <li>블로그 10편</li>
             <li>카페 바이럴 4편</li>
             <li>플레이스 관리</li>
+            <li>주간 보고</li>
+            <li>월말 보고</li>
           </ul>
+          <a class="pkg-cta" href="#contact-hospital" aria-label="성장 패키지 상담하기">
+            상담하기
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </a>
         </article>
         <article class="pkg-card pkg-card--master reveal">
           <h3 class="pkg-name">마스터 패키지</h3>
+          <p class="pkg-for"><span>추천 대상</span>병원 전체 브랜딩을 맡기는 병원</p>
           <ul class="pkg-list">
             <li>블로그 20편</li>
             <li>카페 바이럴 8편</li>
@@ -1626,17 +1647,23 @@ h3{line-height:1.42}
             <li>인스타그램</li>
             <li>AI 검색</li>
             <li>홈페이지 관리</li>
+            <li>주간 보고</li>
+            <li>월말 보고</li>
           </ul>
+          <a class="pkg-cta" href="#contact-hospital" aria-label="마스터 패키지 상담하기">
+            상담하기
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </a>
         </article>
       </div>
       <div class="package reveal">
         <div>
           <p class="package-label">Monthly Package</p>
           <h3>모든 패키지 공통 포함</h3>
-          <p>월간 보고와 의료광고 검수는 모든 패키지에 공통으로 포함됩니다.</p>
+          <p>주간 보고와 의료광고 검수는 모든 패키지에 기본으로 포함됩니다.</p>
           <ul class="package-chips" aria-label="모든 패키지 공통 포함">
-            <li>월간 보고</li>
-            <li>의료광고 검수</li>
+            <li>주간보고</li>
+            <li>의료광고검수</li>
           </ul>
         </div>
         <div class="package-side">
