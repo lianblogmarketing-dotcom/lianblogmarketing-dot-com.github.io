@@ -442,13 +442,17 @@ button{font-family:inherit;}
 }
 .hero h1{
   font-size:clamp(33px,4.8vw,60px);
-  line-height:1.18;letter-spacing:-0.045em;font-weight:800;
+  line-height:1.24;letter-spacing:-0.045em;font-weight:800;
   color:var(--on-dark);
 }
 .hero h1 em{
   font-style:normal;color:var(--gold-bright);
-  border-bottom:3px solid rgba(200,169,106,.55);
-  padding-bottom:2px;
+  text-decoration:underline;
+  text-decoration-color:rgba(200,169,106,.62);
+  text-decoration-thickness:max(2px,.05em);
+  text-underline-offset:.15em;
+  text-decoration-skip-ink:none;
+  -webkit-text-decoration-skip-ink:none;
 }
 .hero-sub{
   margin-top:22px;max-width:34em;
@@ -726,7 +730,19 @@ button{font-family:inherit;}
 .price-main .unit{font-size:12.5px;font-weight:700;color:var(--ink-3);}
 .price-desc{margin-top:10px;font-size:14.5px;line-height:1.65;color:var(--ink-2);}
 
-.pkg-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:22px}
+#pricing .sec-head{margin-bottom:clamp(20px,2.4vw,28px);}
+.price-note{
+  display:flex;align-items:flex-start;gap:11px;
+  margin:0 0 clamp(20px,2.4vw,28px);
+  padding:clamp(14px,1.5vw,17px) clamp(16px,1.8vw,22px);
+  background:#FBF6EC;border:1px solid rgba(200,169,106,.55);border-left:3px solid var(--gold);
+  border-radius:0 14px 14px 0;
+  font-size:clamp(15.5px,1.55vw,17px);line-height:1.65;font-weight:700;letter-spacing:-0.02em;
+  color:var(--navy);word-break:keep-all;
+}
+.price-note::before{content:"";flex:none;width:7px;height:7px;border-radius:50%;background:var(--gold);margin-top:.58em;}
+
+.pkg-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:0}
 .pkg-card{background:#FBF6EC;border:1px solid rgba(200,169,106,.55);border-radius:var(--radius-lg);padding:clamp(24px,2.6vw,32px)}
 .pkg-card--master{background:#2E2145;border-color:rgba(200,169,106,.7)}
 .pkg-name{font-family:var(--serif);font-size:22px;font-weight:700;color:var(--navy)}
@@ -1014,6 +1030,18 @@ button{font-family:inherit;}
    ============================================================ */
 @media (min-width:960px){
   .hero-grid{grid-template-columns:minmax(0,1.06fr) minmax(0,.94fr);}
+  .hero{padding-top:clamp(24px,3.2vw,48px);padding-bottom:clamp(24px,3vw,40px);}
+  .hero-kicker{margin-bottom:14px;}
+  .hero-hook{margin-bottom:10px;}
+  .hero-sub{margin-top:18px;}
+  .hero-actions{margin-top:24px;}
+  .hero-photo img{aspect-ratio:auto;height:clamp(200px,36vh,400px);object-position:50% 62%;}
+  .hero .compare-card{margin-top:-52px;padding:20px 20px 16px;}
+  .hero .compare-card .compare-head{margin-bottom:10px;}
+  .hero .compare-card .compare-panel{padding-top:12px;}
+  .hero .compare-card .compare-quote{font-size:15px;line-height:1.6;}
+  .hero .compare-card .compare-list li{font-size:13px;line-height:1.5;}
+  .hero .compare-card .compare-foot{margin-top:10px;padding-top:9px;}
 }
 @media (max-width:959px){
   .hero-photo img{aspect-ratio:16 / 10;object-position:50% 66%;}
@@ -1022,11 +1050,11 @@ button{font-family:inherit;}
   .faq-intro{position:static;}
 }
 @media (min-width:901px) and (max-width:1120px){
-  .header-inner{gap:10px;}
+  .header-inner{gap:12px;}
   .brand-en{letter-spacing:.18em;}
-  .nav{gap:6px;}
-  .nav a{font-size:13px;}
-  .header-cta{padding:10px 12px;font-size:13.5px;}
+  .nav{gap:12px;}
+  .nav a{font-size:14px;}
+  .header-cta{padding:10px 14px;font-size:14px;}
 }
 @media (max-width:900px){
   .header-inner{flex-wrap:wrap;gap:0;min-height:0;padding-top:6px;}
@@ -1188,14 +1216,11 @@ h3{line-height:1.42}
     </a>
 
     <nav class="nav" id="primaryNav" aria-label="주요 메뉴">
-      <a href="#home">홈</a>
-      <a href="#strengths">강점</a>
-      <a href="#about">대표 소개</a>
       <a href="#services">서비스</a>
+      <a href="#cases">사례</a>
       <a href="#pricing">비용 안내</a>
       <a href="/resources/">무료 자료</a>
       <a href="/blog/">블로그</a>
-      <a href="/board/">게시판</a>
       <a href="#contact-hospital">마케팅 문의</a>
       <a href="#contact-lecture">출강 문의</a>
     </nav>
@@ -1570,42 +1595,10 @@ h3{line-height:1.42}
       <div class="sec-head reveal">
         <p class="sec-label"><b>04</b> PRICING</p>
         <h2 id="pricingTitle">비용 안내</h2>
-        <p class="lead">
-          비용은 병원 상황에 따라 달라 상담 후 안내드립니다. 진료과목과 지역 경쟁도, 필요한 채널을 확인해 월간 패키지로 정리해 제안드립니다.
-        </p>
+        <p class="lead">비용은 상담 후 안내드립니다.</p>
       </div>
 
-      <div class="price-grid">
-        <article class="price-card reveal">
-          <p class="price-tag">Brand Blog</p>
-          <h3>네이버 브랜드 블로그</h3>
-          <div class="price-main">
-            <span class="amount">상담 후 안내</span>
-            <span class="unit">진료과목·경쟁도에 따라 안내</span>
-          </div>
-          <p class="price-desc">질환·시술 정보성 원고 기획 · 작성 · 정기 발행</p>
-        </article>
-
-        <article class="price-card reveal">
-          <p class="price-tag">Naver Place</p>
-          <h3>네이버 플레이스 관리</h3>
-          <div class="price-main">
-            <span class="amount">상담 후 안내</span>
-            <span class="unit">진료과목·경쟁도에 따라 안내</span>
-          </div>
-          <p class="price-desc">지역 키워드 세팅 · 병원 정보·소식 최적화 · 노출 관리</p>
-        </article>
-
-        <article class="price-card reveal">
-          <p class="price-tag">Naver Cafe</p>
-          <h3>네이버 카페 콘텐츠</h3>
-          <div class="price-main">
-            <span class="amount">상담 후 안내</span>
-            <span class="unit">진료과목·경쟁도에 따라 안내</span>
-          </div>
-          <p class="price-desc">지역 커뮤니티에 자연스럽게 녹아드는 정보 공유형 콘텐츠</p>
-        </article>
-      </div>
+      <p class="price-note reveal">병원마다 현재 노출 상태와 필요한 채널이 달라서, 먼저 진단하고 맞는 범위로 안내드려요.</p>
 
       <div class="pkg-grid">
         <article class="pkg-card reveal">
@@ -1640,7 +1633,7 @@ h3{line-height:1.42}
         <div>
           <p class="package-label">Monthly Package</p>
           <h3>모든 패키지 공통 포함</h3>
-          <p>월간 보고와 의료광고 검수는 모든 패키지에 공통으로 포함됩니다. 비용은 진단 리포트에서 문서로 먼저 제안드립니다.</p>
+          <p>월간 보고와 의료광고 검수는 모든 패키지에 공통으로 포함됩니다.</p>
           <ul class="package-chips" aria-label="모든 패키지 공통 포함">
             <li>월간 보고</li>
             <li>의료광고 검수</li>
@@ -2205,7 +2198,7 @@ h3{line-height:1.42}
 
   /* ---------- nav: 스크롤 위치에 따라 현재 메뉴 표시 ---------- */
   var navLinks = Array.prototype.slice.call(document.querySelectorAll('.nav a[href^="#"]'));
-  var spyIds = ['home', 'strengths', 'about', 'services', 'pricing', 'blog', 'faq', 'contact'];
+  var spyIds = ['home', 'strengths', 'about', 'cases', 'services', 'pricing', 'blog', 'faq', 'contact'];
   var spySections = spyIds.map(function (id) { return document.getElementById(id); });
   var activeContactTab = 'hospital';
 
