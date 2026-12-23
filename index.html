@@ -499,6 +499,8 @@ button{font-family:inherit;}
 .compare-panel{padding:14px 2px 2px;}
 .compare-panel[hidden]{display:none;}
 .compare-quote{font-size:15.5px;line-height:1.62;font-weight:600;letter-spacing:-0.02em;color:var(--ink);}
+.compare-card .compare-query{font-size:12.5px;line-height:1.45;font-weight:600;letter-spacing:-0.02em;color:var(--ink-2);margin:0 0 8px;}
+.compare-card .compare-query + .compare-quote{margin-top:0;}
 .compare-list{margin-top:10px;display:grid;gap:6px;}
 .compare-list li{position:relative;padding-left:15px;font-size:13.5px;line-height:1.5;color:var(--ink-2);}
 .compare-list li::before{content:"";position:absolute;left:0;top:.56em;width:6px;height:6px;border-radius:50%;background:var(--gold);}
@@ -552,6 +554,8 @@ button{font-family:inherit;}
 .contrast-sample{margin-top:18px;padding:16px 18px;border-radius:14px;font-size:15px;line-height:1.68;}
 .contrast-card--factory .contrast-sample{background:#F5F2EB;color:var(--ink-2);border:1px dashed #DCD5C4;}
 .contrast-card--lian .contrast-sample{background:rgba(246,242,233,.07);color:var(--on-dark);border:1px solid rgba(246,242,233,.16);font-weight:600;}
+.contrast-query{margin-top:18px;font-size:12.5px;line-height:1.45;font-weight:600;letter-spacing:-0.02em;color:var(--gold-bright);}
+.contrast-query + .contrast-sample{margin-top:8px;}
 .contrast-list{margin-top:16px;display:grid;gap:8px;}
 .contrast-list li{position:relative;padding-left:22px;font-size:15px;line-height:1.55;}
 .contrast-card--factory .contrast-list li{color:var(--ink-2);}
@@ -709,6 +713,7 @@ button{font-family:inherit;}
 .price-desc{margin-top:10px;font-size:14.5px;line-height:1.65;color:var(--ink-2);}
 
 #pricing .sec-head{margin-bottom:clamp(20px,2.4vw,28px);}
+#pricing .sec-head .lead.diag-detail{margin-top:8px;font-size:clamp(15px,1.35vw,16.5px);line-height:1.7;font-weight:500;color:var(--ink-2);}
 .pkg-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:0}
 .pkg-card{display:flex;flex-direction:column;background:#FBF6EC;border:1px solid rgba(200,169,106,.55);border-radius:var(--radius-lg);padding:clamp(24px,2.6vw,32px)}
 .pkg-card--master{background:var(--navy-2);border-color:rgba(200,169,106,.7)}
@@ -1237,7 +1242,7 @@ h3{line-height:1.42}
 
         <div class="hero-visual">
           <figure class="hero-photo">
-            <img src="/assets/office-laptop-closeup.jpg" width="1086" height="1448" alt="리안마케팅 작업실 책상 위 노트북 — 네이버 화면이 열려 있고 머그컵과 수첩, 펜꽂이가 놓인 자리" decoding="async">
+            <img src="/assets/office-laptop-closeup.jpg" width="1086" height="1448" alt="리안마케팅 작업실 책상 위 노트북 — 네이버 화면이 열려 있고 머그컵과 수첩, 펜꽂이가 놓인 자리" fetchpriority="high" loading="eager">
           </figure>
 
           <aside class="compare-card" aria-label="원고 비교 예시">
@@ -1250,6 +1255,7 @@ h3{line-height:1.42}
             </div>
 
             <div class="compare-panel" data-panel="human">
+              <p class="compare-query">환자 검색어 · “병원 처음 갈 때 뭐 준비하나요”</p>
               <p class="compare-quote">“진료가 처음이라 불안하신가요? 원장님은 ‘무엇이 아픈지’보다 ‘요즘 일상에서 가장 불편한 순간’부터 물으십니다.”</p>
               <ul class="compare-list">
                 <li>환자가 실제로 검색하는 말에서 시작</li>
@@ -1330,6 +1336,7 @@ h3{line-height:1.42}
         <article class="contrast-card contrast-card--lian reveal">
           <p class="contrast-tag">AFTER · 리안의 블로그 씨앗</p>
           <h3>환자 검색어에서 싹트는<br>‘블로그 씨앗’ 글</h3>
+          <p class="contrast-query">환자 검색어 · “검사 정상인데 계속 아파요”</p>
           <div class="contrast-sample">
             <p>“검사 결과가 정상인데 왜 계속 불편할까요? 원장님은 ‘수치’만 보지 않고 ‘그날의 몸 상태와 생활 패턴’부터 같이 살피십니다.”</p>
           </div>
@@ -1569,6 +1576,7 @@ h3{line-height:1.42}
         <h2 id="pricingTitle">비용 안내</h2>
         <p class="lead">비용은 상담 후 안내드립니다.</p>
         <p class="lead"><strong>무료 진단 후, 맞는 패키지와 비용을 문서로 제안드립니다.</strong></p>
+        <p class="lead diag-detail">진단 문서에는 현재 플레이스·블로그·카페 노출 상태 점검과 먼저 손볼 우선순위가 담깁니다.</p>
       </div>
 
       <div class="pkg-grid">
@@ -1576,8 +1584,8 @@ h3{line-height:1.42}
           <h3 class="pkg-name">시작 패키지</h3>
           <p class="pkg-for"><span>추천 대상</span>처음 채널을 정리하는 병원</p>
           <ul class="pkg-list">
-            <li>블로그 4편</li>
-            <li>카페 콘텐츠 2편</li>
+            <li>블로그 월 4편</li>
+            <li>카페 콘텐츠 월 2편</li>
             <li>플레이스 관리</li>
             <li>주간 보고</li>
           </ul>
@@ -1590,8 +1598,8 @@ h3{line-height:1.42}
           <h3 class="pkg-name">성장 패키지</h3>
           <p class="pkg-for"><span>추천 대상</span>신규 환자 유입을 본격 키우는 병원</p>
           <ul class="pkg-list">
-            <li>블로그 10편</li>
-            <li>카페 콘텐츠 4편</li>
+            <li>블로그 월 10편</li>
+            <li>카페 콘텐츠 월 4편</li>
             <li>플레이스 관리</li>
             <li>주간 보고</li>
             <li>월말 보고</li>
@@ -1605,8 +1613,8 @@ h3{line-height:1.42}
           <h3 class="pkg-name">마스터 패키지</h3>
           <p class="pkg-for"><span>추천 대상</span>병원 전체 브랜딩을 맡기는 병원</p>
           <ul class="pkg-list">
-            <li>블로그 20편</li>
-            <li>카페 콘텐츠 8편</li>
+            <li>블로그 월 20편</li>
+            <li>카페 콘텐츠 월 8편</li>
             <li>플레이스 관리</li>
             <li>인스타그램</li>
             <li>AI 검색</li>
