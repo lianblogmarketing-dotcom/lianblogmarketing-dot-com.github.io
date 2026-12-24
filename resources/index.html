@@ -7,8 +7,8 @@
 <meta name="theme-color" content="#FAF9F6">
 
 <title>무료 자료실 — 의료광고 체크리스트·병원 자가진단표 | 리안마케팅</title>
-<meta name="description" content="병원 마케팅에 바로 쓰는 리안마케팅 무료 자료실. 의료법 제56조 기준 의료광고 금지 표현 체크리스트(6개 유형 25문항·A4 3쪽 PDF)를 지금 내려받고, 병원 플레이스·블로그 5분 자가진단표와 병의원 연간 마케팅 캘린더를 순차 공개합니다.">
-<meta name="keywords" content="의료광고, 의료광고법, 의료광고 심의, 병원 블로그, 병원 마케팅, 금지 표현, 체크리스트, 병원 자가진단, 플레이스 마케팅, 무료 자료, 리안마케팅">
+<meta name="description" content="병원 마케팅에 바로 쓰는 리안마케팅 무료 자료실. 의료법 제56조 기준 의료광고 금지 표현 체크리스트(6개 유형 25문항·A4 3쪽 PDF)를 지금 내려받고, AI 뉴스 속 어려운 용어를 일상 언어로 풀어 쓴 ‘쉽게 풀어쓴 AI 용어집’을 함께 볼 수 있습니다. 병원 플레이스·블로그 5분 자가진단표와 병의원 연간 마케팅 캘린더도 순차 공개합니다.">
+<meta name="keywords" content="의료광고, 의료광고법, 의료광고 심의, 병원 블로그, 병원 마케팅, 금지 표현, 체크리스트, 병원 자가진단, 플레이스 마케팅, 무료 자료, AI 용어, AI 용어집, AI 강의, 리안마케팅">
 <meta name="author" content="리안마케팅">
 <meta name="robots" content="index, follow">
 <link rel="canonical" href="https://lianmarketing.com/resources/">
@@ -41,7 +41,7 @@
   "@type": "CollectionPage",
   "@id": "https://lianmarketing.com/resources/#collection",
   "name": "리안마케팅 무료 자료실",
-  "description": "의료광고 금지 표현 체크리스트, 병원 플레이스·블로그 자가진단표, 병의원 연간 마케팅 캘린더를 제공하는 무료 자료실.",
+  "description": "의료광고 금지 표현 체크리스트, 쉽게 풀어쓴 AI 용어집, 병원 플레이스·블로그 자가진단표, 병의원 연간 마케팅 캘린더를 제공하는 무료 자료실.",
   "url": "https://lianmarketing.com/resources/",
   "inLanguage": "ko-KR",
   "about": [
@@ -54,7 +54,7 @@
     "병원 블로그"
   ],
   "audience": {"@type": "PeopleAudience", "audienceType": "병원·의원 원장님과 원무·실장님"},
-  "dateModified": "2026-12-23",
+  "dateModified": "2026-12-24",
   "isAccessibleForFree": true,
   "author": { "@type": "Organization", "name": "리안마케팅", "url": "https://lianmarketing.com/" },
   "publisher": {
@@ -84,6 +84,13 @@
       "name": "병의원 연간 마케팅 & 시즌별 질환 캘린더",
       "description": "월별 환자 유입 키워드와 진료과목별 사전 준비 시점을 정리한 1년 로드맵",
       "creativeWorkStatus": "순차 공개 예정"
+    },
+    {
+      "@type": "CreativeWork",
+      "name": "쉽게 풀어쓴 AI 용어집",
+      "description": "AI 뉴스 속 어려운 영어 약어를 일상 비유로 풀어 쓴 용어 5선 — 음성인식 AI 에이전트, 멀티모달 음성 모델, WAU / DAU, 생활 밀착형 플랫폼 생태계, CBT",
+      "url": "https://lianmarketing.com/resources/#ai-glossary",
+      "isAccessibleForFree": true
     }
   ]
 }
@@ -280,7 +287,7 @@ button{font-family:inherit;}
 .hero-note{margin-top:12px;font-size:14.5px;color:var(--ink-3);}
 
 /* ============================================================
-   자료실 허브 — 인트로 · 자료 카드 3종
+   자료실 허브 — 인트로 · 자료 카드 4종
    ============================================================ */
 .hub{padding-bottom:clamp(30px,4vw,52px);}
 .hub-intro{max-width:760px;}
@@ -303,7 +310,7 @@ button{font-family:inherit;}
 .lib-count b{color:var(--accent-deep);font-weight:700;}
 
 .res-grid{display:grid;grid-template-columns:minmax(0,1fr);gap:12px;}
-@media (min-width:760px){ .res-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;} }
+@media (min-width:760px){ .res-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;} }
 
 .res-card{
   position:relative;display:flex;flex-direction:column;
@@ -544,6 +551,51 @@ table{width:100%;border-collapse:collapse;}
 .sources p{margin-top:12px;font-size:14px;line-height:1.65;color:var(--ink-3);}
 
 /* ============================================================
+   자료 04 · 쉽게 풀어쓴 AI 용어집
+   ============================================================ */
+.glossary{
+  --g-navy:#141B2D;
+  --g-gold:#D6B47C;
+  --g-gold-deep:#8A6A2A;
+  --g-ivory:#FAF8F4;
+  background:var(--g-ivory);
+  border-top:1px solid var(--lav-line);
+  border-bottom:1px solid var(--lav-line);
+}
+.glossary-head{max-width:660px;margin-bottom:clamp(26px,3.4vw,40px);}
+.glossary-head::before{content:"";display:block;width:42px;height:2px;margin-bottom:18px;border-radius:2px;background:var(--g-gold);}
+.glossary-head h2{font-size:clamp(25px,3.4vw,38px);color:var(--g-navy);}
+.glossary-lead{margin-top:14px;font-size:clamp(16px,1.5vw,17.5px);line-height:1.78;color:var(--ink-2);}
+.glossary-list{display:grid;grid-template-columns:minmax(0,1fr);gap:12px;}
+.glossary-item{
+  display:flex;align-items:flex-start;gap:16px;
+  background:#fff;border:1px solid var(--lav-line);border-radius:var(--radius);
+  padding:22px 24px;
+}
+.glossary-no{
+  flex:none;min-width:32px;font-family:var(--serif);font-weight:400;
+  font-size:20px;line-height:1.3;letter-spacing:.04em;color:#B89356;
+}
+.glossary-body{min-width:0;}
+.glossary-term{font-size:19px;line-height:1.45;letter-spacing:-0.035em;color:var(--g-navy);}
+.glossary-term .en{
+  display:block;margin-top:3px;font-size:13.5px;font-weight:500;
+  letter-spacing:.01em;color:var(--g-gold-deep);
+}
+.glossary-item p{margin-top:9px;font-size:16px;line-height:1.72;color:var(--ink-2);max-width:64ch;}
+.glossary-item p strong{color:var(--g-navy);font-weight:600;}
+.glossary-cta{margin-top:clamp(24px,3vw,32px);display:flex;justify-content:center;}
+@media (min-width:760px){
+  .glossary-list{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;}
+  .glossary-item:last-child{grid-column:1 / -1;}
+}
+@media (max-width:560px){
+  .glossary-item{gap:12px;padding:20px 18px;}
+  .glossary-no{min-width:27px;font-size:18px;}
+  .glossary-cta .btn{width:100%;}
+}
+
+/* ============================================================
    CTA
    ============================================================ */
 .cta{
@@ -668,20 +720,20 @@ table{width:100%;border-collapse:collapse;}
         <span class="eyebrow">무료 자료실 · Free Resources</span>
         <h1 id="hubTitle">발행 전에 꺼내 보는<br><span class="soft">병원 마케팅 자료</span></h1>
         <p class="hero-sub">
-          의료광고 체크리스트부터 플레이스·블로그 자가진단표, 연간 질환 캘린더까지.
+          의료광고 체크리스트부터 쉽게 풀어쓴 AI 용어집, 플레이스·블로그 자가진단표, 연간 질환 캘린더까지.
           상담을 받기 전에 혼자서도 우리 병원의 콘텐츠 상태를 점검할 수 있게 정리했습니다.
           지금 내려받을 수 있는 자료부터 순서대로 공개합니다.
         </p>
         <ul class="hub-stats">
-          <li><b>3</b>종의 무료 자료</li>
-          <li><b>1</b>종 지금 내려받기</li>
+          <li><b>4</b>종의 무료 자료</li>
+          <li><b>2</b>종 지금 바로 보기</li>
           <li>무료 · 회원가입 없음</li>
         </ul>
       </div>
 
       <div class="lib-head">
         <h2 id="libTitle">자료실 전체 보기</h2>
-        <p class="lib-count">공개 <b>1</b>종 · 준비 중 <b>2</b>종</p>
+        <p class="lib-count">공개 <b>2</b>종 · 준비 중 <b>2</b>종</p>
       </div>
 
       <div class="res-grid">
@@ -736,6 +788,22 @@ table{width:100%;border-collapse:collapse;}
             <li>진료과목별</li>
           </ul>
           <p class="res-soon">공개되면 이 자리에서 바로 내려받을 수 있습니다.</p>
+        </article>
+
+        <!-- 자료 04 — 공개 -->
+        <article class="res-card res-card--live">
+          <div class="res-top">
+            <span class="res-no">자료 04</span>
+            <span class="res-badge res-badge--live">공개 중</span>
+          </div>
+          <h3 class="res-title">쉽게 풀어쓴 AI 용어집</h3>
+          <p class="res-desc">AI 뉴스 속 어려운 영어 약어를 일상 비유로 1분 만에 풀어 드립니다. (초보자·시니어·강의 참고용)</p>
+          <div class="res-actions">
+            <a class="btn btn-primary" href="#ai-glossary">
+              용어집 보기
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </a>
+          </div>
         </article>
 
       </div>
@@ -1092,6 +1160,61 @@ table{width:100%;border-collapse:collapse;}
           <li><b>특강</b>이윤환 변호사(법률사무소 윤현) 「의료광고 규제를 중심으로 한 의료법의 이해」</li>
         </ul>
         <p>실손보험 적용을 내세운 광고를 금지하고 환자 유인에 대한 자격정지 기간을 늘리는 「의료법 시행령」·「의료관계 행정처분 규칙」 개정안이 2026년 5월 입법예고되어 심사 중입니다(2026년 11월 기준 시행 전). 이 자료는 일반적인 정보 제공을 위한 것이며 법률 자문이 아닙니다. 개별 사안은 심의기구나 전문가에게 확인하세요.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= 자료 04 · 쉽게 풀어쓴 AI 용어집 ================= -->
+  <section class="section glossary" id="ai-glossary" aria-labelledby="glossaryTitle">
+    <div class="wrap">
+      <div class="glossary-head">
+        <h2 id="glossaryTitle">쉽게 풀어쓴 AI 용어집</h2>
+        <p class="glossary-lead">어려운 기술 용어도 일상 언어로 풀면 금방 친해집니다.</p>
+      </div>
+
+      <ul class="glossary-list">
+        <li class="glossary-item">
+          <span class="glossary-no" aria-hidden="true">01</span>
+          <div class="glossary-body">
+            <h3 class="glossary-term">음성인식 AI 에이전트<span class="en">Voice AI Agent</span></h3>
+            <p>말을 받아적기만 하는 챗봇을 넘어, 실시간으로 대화하며 실제 업무까지 끝내는 AI 비서.</p>
+          </div>
+        </li>
+        <li class="glossary-item">
+          <span class="glossary-no" aria-hidden="true">02</span>
+          <div class="glossary-body">
+            <h3 class="glossary-term">멀티모달 음성 모델<span class="en">Multimodal Voice Model</span></h3>
+            <p>글자·말·카메라 화면을 동시에 보고 듣는 AI. 고장 난 물건을 비추며 물어보면 음성으로 바로 해결 방법을 안내받을 수 있어요.</p>
+          </div>
+        </li>
+        <li class="glossary-item">
+          <span class="glossary-no" aria-hidden="true">03</span>
+          <div class="glossary-body">
+            <h3 class="glossary-term">WAU / DAU<span class="en">주간·일간 활성이용자수</span></h3>
+            <p>앱을 일주일(W) 또는 하루(D) 동안 <strong>실제로 쓴 사람 수</strong>. 다운로드만 하고 열지 않는 사람은 빼고 세는 숫자예요.</p>
+          </div>
+        </li>
+        <li class="glossary-item">
+          <span class="glossary-no" aria-hidden="true">04</span>
+          <div class="glossary-body">
+            <h3 class="glossary-term">생활 밀착형 플랫폼 생태계</h3>
+            <p>쇼핑·결제·예약·지도까지 하나로 연결된 환경. AI 비서가 진짜 생활 업무를 대신하려면 이런 서비스와 이어져야 해요.</p>
+          </div>
+        </li>
+        <li class="glossary-item">
+          <span class="glossary-no" aria-hidden="true">05</span>
+          <div class="glossary-body">
+            <h3 class="glossary-term">CBT<span class="en">비공개 베타 테스트</span></h3>
+            <p>정식 출시 전에 한정된 사람만 먼저 써 보며 오류를 점검하고 반응을 살피는 사전 테스트 단계예요.</p>
+          </div>
+        </li>
+      </ul>
+
+      <div class="glossary-cta">
+        <a class="btn btn-primary" href="https://lianmarketing.com/#contact-lecture">
+          AI 강의 문의하기
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </a>
       </div>
     </div>
   </section>
