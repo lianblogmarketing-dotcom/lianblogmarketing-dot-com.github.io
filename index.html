@@ -69,7 +69,7 @@
     "네이버 플레이스 관리",
     "네이버 카페 콘텐츠",
     "의료광고법 검수",
-    "AI 출강 강의"
+    "AI 강의"
   ],
   "areaServed": [
     { "@type": "Country", "name": "대한민국" },
@@ -906,7 +906,7 @@ button{font-family:inherit;}
 .lecture-guide dt{flex:none;width:62px;font-size:13px;font-weight:700;line-height:1.55;color:var(--gold-deep);}
 .lecture-guide dd{margin:0;font-size:13.5px;line-height:1.55;font-weight:600;color:var(--ink-2);}
 
-/* 문의 탭: 병원 마케팅 문의 / AI 출강 문의 */
+/* 문의 탭: 병원 마케팅 문의 / AI 강의 문의 */
 .inquiry-tabs{
   display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:6px;
   padding:5px;margin-bottom:22px;
@@ -1212,7 +1212,7 @@ h3{line-height:1.42}
       <a href="/resources/">무료 자료</a>
       <a href="/blog/">블로그</a>
       <a href="#contact-hospital">마케팅 문의</a>
-      <a href="#contact-lecture">출강 문의</a>
+      <a href="#contact-lecture">강의 문의</a>
     </nav>
 
     <a class="header-cta" href="/diagnosis/">무료 진단 받기</a>
@@ -1941,7 +1941,7 @@ h3{line-height:1.42}
         <div class="form-card reveal">
           <div class="inquiry-tabs" role="tablist" aria-label="문의 유형">
             <button class="inquiry-tab is-active" type="button" role="tab" id="contact-hospital" aria-selected="true" aria-controls="panel-hospital" data-tab="hospital">병원 마케팅 문의</button>
-            <button class="inquiry-tab" type="button" role="tab" id="contact-lecture" aria-selected="false" aria-controls="panel-lecture" data-tab="lecture" tabindex="-1">AI 출강 문의</button>
+            <button class="inquiry-tab" type="button" role="tab" id="contact-lecture" aria-selected="false" aria-controls="panel-lecture" data-tab="lecture" tabindex="-1">AI 강의 문의</button>
           </div>
 
           <div class="inquiry-panel" id="panel-hospital" role="tabpanel" aria-labelledby="contact-hospital" data-tab-panel="hospital">
@@ -2022,13 +2022,13 @@ h3{line-height:1.42}
           </div>
 
           <div class="inquiry-panel" id="panel-lecture" role="tabpanel" aria-labelledby="contact-lecture" data-tab-panel="lecture" hidden>
-            <h3>AI 출강 문의</h3>
-            <p class="form-intro form-intro--lecture">초·중·고 학생 · 교직원 · 지자체·시니어 · 기업·소상공인 대상 전국 출강</p>
-            <dl class="lecture-guide" aria-label="AI 출강 강의 안내">
+            <h3>AI 강의 문의</h3>
+            <p class="form-intro form-intro--lecture">초·중·고 학생 · 교직원 · 지자체·시니어 · 기업·소상공인 대상 전국으로 찾아가는 AI 강의</p>
+            <dl class="lecture-guide" aria-label="AI 강의 안내">
               <div><dt>대상</dt><dd>초·중·고 학생 / 교직원 · 교사 / 지자체 · 시니어 / 기업 · 소상공인</dd></div>
               <div><dt>주제 예시</dt><dd>생활 속 AI 활용 / 업무 자동화 / 콘텐츠 제작</dd></div>
               <div><dt>강사</dt><dd>박선신 · 원무행정 16년 차 · 병원성장 큐레이터</dd></div>
-              <div><dt>진행</dt><dd>전국 출강 · 일정 협의</dd></div>
+              <div><dt>진행</dt><dd>전국 강의 · 일정 협의</dd></div>
             </dl>
             <p class="form-intro"><span class="opt-req">*</span> 표시는 꼭 필요한 항목입니다. 남겨 주신 내용은 상담 목적으로만 사용합니다.</p>
 
@@ -2079,12 +2079,12 @@ h3{line-height:1.42}
 
               <label class="consent" id="l-consent-wrap">
                 <input id="l-consent" name="consent" type="checkbox" required>
-                <span>출강 상담을 위한 개인정보(기관·학교명·성함·연락처) 수집·이용에 동의합니다. 상담 목적으로만 사용하며, 목적이 끝나면 지체 없이 파기합니다.</span>
+                <span>강의 상담을 위한 개인정보(기관·학교명·성함·연락처) 수집·이용에 동의합니다. 상담 목적으로만 사용하며, 목적이 끝나면 지체 없이 파기합니다.</span>
               </label>
               <span class="consent-err" id="e-l-consent">동의해 주셔야 문의가 접수됩니다.</span>
 
               <button class="btn btn-navy btn-block" type="submit" id="l-submit">
-                출강 문의 보내기
+                강의 문의 보내기
                 <svg width="17" height="17" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg>
               </button>
               <p class="form-status" id="l-status" role="status" aria-live="polite"></p>
@@ -2099,7 +2099,7 @@ h3{line-height:1.42}
               <div class="form-done-ic" aria-hidden="true">
                 <svg width="22" height="22" viewBox="0 0 24 24" fill="none"><path d="M5 13l4 4 10-10" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
               </div>
-              <h4>출강 문의가 접수되었습니다</h4>
+              <h4>강의 문의가 접수되었습니다</h4>
               <p>확인 후 남겨 주신 연락처로 연락드리겠습니다.</p>
               <div class="form-done-sum" id="l-done-sum"></div>
               <div class="form-done-actions">
@@ -2150,7 +2150,7 @@ h3{line-height:1.42}
       <a href="/blog/">블로그</a>
       <a href="/board/">게시판</a>
       <a href="#contact-hospital">마케팅 문의</a>
-      <a href="#contact-lecture">출강 문의</a>
+      <a href="#contact-lecture">강의 문의</a>
     </nav>
 
     <div class="footer-bottom">
@@ -2214,7 +2214,7 @@ h3{line-height:1.42}
     navLinks.forEach(function (a) {
       var href = a.getAttribute('href');
       var active = href === '#' + current;
-      /* 문의 섹션에서는 현재 열린 문의 탭(병원 마케팅 / AI 출강)을 활성으로 */
+      /* 문의 섹션에서는 현재 열린 문의 탭(병원 마케팅 / AI 강의)을 활성으로 */
       if (current === 'contact') active = href === '#contact-' + activeContactTab;
       a.classList.toggle('is-active', active);
       if (active) a.setAttribute('aria-current', 'location');
@@ -2294,7 +2294,7 @@ h3{line-height:1.42}
     });
   });
 
-  /* ---------- 문의 탭: 병원 마케팅 문의 / AI 출강 문의 ---------- */
+  /* ---------- 문의 탭: 병원 마케팅 문의 / AI 강의 문의 ---------- */
   var contactTabs = Array.prototype.slice.call(document.querySelectorAll('.inquiry-tab[data-tab]'));
   var contactPanels = Array.prototype.slice.call(document.querySelectorAll('.inquiry-panel[data-tab-panel]'));
   var contactTabIds = { hospital: 'contact-hospital', lecture: 'contact-lecture' };
@@ -2367,7 +2367,7 @@ h3{line-height:1.42}
     window.addEventListener('hashchange', syncContactTabFromHash);
   }
 
-  /* ---------- 문의 폼: 검증 + FormSubmit AJAX + 메일 대체 (병원 마케팅 / AI 출강 공통) ---------- */
+  /* ---------- 문의 폼: 검증 + FormSubmit AJAX + 메일 대체 (병원 마케팅 / AI 강의 공통) ---------- */
   var INQUIRY_ENDPOINT = 'https://formsubmit.co/ajax/lianblogmarketing@gmail.com';
   var INQUIRY_TIMEOUT_MS = 60000;
   var INQUIRY_MAIL_TO = 'lianblogmarketing@gmail.com';
@@ -2647,7 +2647,7 @@ h3{line-height:1.42}
     }
   });
 
-  /* 탭 2: AI 출강 문의 */
+  /* 탭 2: AI 강의 문의 */
   setupInquiryForm({
     formId: 'lecture-form',
     submitId: 'l-submit',
@@ -2662,9 +2662,9 @@ h3{line-height:1.42}
     consentWrapId: 'l-consent-wrap',
     consentErrId: 'e-l-consent',
     fieldIds: { org: 'l-org', name: 'l-name', phone: 'l-phone', audience: 'l-audience', region: 'l-region', message: 'l-msg' },
-    mailTitle: '[리안마케팅 홈페이지] AI 출강 문의',
-    mailHeading: '리안마케팅 AI 출강 문의',
-    mailClosing: '위 내용으로 AI 출강 문의를 드립니다.',
+    mailTitle: '[리안마케팅 홈페이지] AI 강의 문의',
+    mailHeading: '리안마케팅 AI 강의 문의',
+    mailClosing: '위 내용으로 AI 강의 문의를 드립니다.',
     path: 'lianmarketing.com/#contact-lecture',
     summaryRows: function (d) {
       var rows = [['기관·학교명', d.org], ['담당자', d.name], ['연락처', d.phone]];
@@ -2674,7 +2674,7 @@ h3{line-height:1.42}
       return rows;
     },
     payloadRows: function (d) {
-      var rows = [['문의 유형', 'AI 출강 문의'], ['기관 · 학교명', d.org], ['담당자 성함', d.name], ['연락처', d.phone]];
+      var rows = [['문의 유형', 'AI 강의 문의'], ['기관 · 학교명', d.org], ['담당자 성함', d.name], ['연락처', d.phone]];
       if (d.audience) rows.push(['강의 대상', d.audience]);
       if (d.region) rows.push(['희망 지역 · 일정', d.region]);
       if (d.message) rows.push(['문의 내용', d.message]);
