@@ -109,10 +109,7 @@
           "@type": "Service",
           "name": "네이버 브랜드 블로그 원고 기획·작성·정기 발행",
           "description": "질환·검사·치료 정보성 원고를 기획하고 작성해 정기 발행합니다."
-        },
-         
-         
-        "description": "비용은 상담 후 안내"
+        }
       },
       {
         "@type": "Offer",
@@ -120,10 +117,7 @@
           "@type": "Service",
           "name": "네이버 플레이스 관리",
           "description": "지역 키워드 세팅과 병원 정보·소식 최적화, 노출 관리."
-        },
-         
-         
-        "description": "비용은 상담 후 안내"
+        }
       },
       {
         "@type": "Offer",
@@ -131,10 +125,7 @@
           "@type": "Service",
           "name": "네이버 카페·커뮤니티 콘텐츠",
           "description": "지역 커뮤니티에 자연스럽게 녹아드는 정보 공유형 콘텐츠."
-        },
-         
-         
-        "description": "비용은 상담 후 안내"
+        }
       },
       {
         "@type": "Offer",
@@ -193,7 +184,7 @@
       "name": "계약 기간과 비용은 어떻게 되나요?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "비용은 진료과목과 지역 경쟁도, 필요한 채널에 따라 달라 상담 후 안내드립니다. 월간 패키지로 정리해 안내드리며, 계약 기간도 상담 때 함께 정합니다."
+        "text": "비용은 진료과목과 지역 경쟁도, 필요한 채널에 따라 달라, 무료 진단 후 맞춤 문서로 안내드립니다. 월간 패키지로 정리해 안내드리며, 계약 기간도 상담 때 함께 정합니다."
       }
     },
     {
@@ -431,33 +422,32 @@ button{font-family:inherit;}
   color:var(--gold-bright);line-height:1.3;
 }
 .hero-kicker::before{content:"";width:34px;height:1px;background:var(--gold);flex:none;}
-.hero-hook{
-  margin-bottom:14px;
-  font-family:var(--serif);font-style:italic;
-  font-size:clamp(17px,1.9vw,22px);line-height:1.45;letter-spacing:.005em;
-  color:var(--gold-bright);
-}
 .hero h1{
-  font-size:clamp(33px,4.8vw,60px);
-  line-height:1.24;letter-spacing:-0.045em;font-weight:800;
+  margin:0;
+  font-size:clamp(34px,4.6vw,58px);
+  line-height:1.22;letter-spacing:-0.045em;font-weight:800;
   color:var(--on-dark);
 }
-.hero h1 em{
-  font-style:normal;color:var(--gold-bright);
-  text-decoration:underline;
-  text-decoration-color:rgba(200,169,106,.62);
-  text-decoration-thickness:max(2px,.05em);
-  text-underline-offset:.15em;
-  text-decoration-skip-ink:none;
-  -webkit-text-decoration-skip-ink:none;
+.hero h1 em{font-style:normal;color:var(--gold-bright);}
+.hero-lead{
+  margin-top:18px;max-width:24em;
+  font-size:clamp(19px,2vw,25px);line-height:1.45;
+  font-weight:700;letter-spacing:-0.035em;color:var(--on-dark);
 }
+.hero-lead strong{color:var(--gold-bright);font-weight:700;}
 .hero-sub{
-  margin-top:22px;max-width:34em;
+  margin-top:14px;max-width:34em;
   font-size:clamp(16px,1.5vw,19px);line-height:1.78;
   color:var(--on-dark-2);
 }
 .hero-sub strong{color:var(--on-dark);font-weight:700;}
 .hero-actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px;}
+.hero-actions .btn-gold{
+  padding:18px 30px;font-size:clamp(17px,1.35vw,18.5px);
+  box-shadow:0 0 0 1px rgba(231,206,151,.55), 0 18px 34px -20px rgba(0,0,0,.75);
+}
+.hero-actions .btn-gold:hover{box-shadow:0 0 0 1px rgba(231,206,151,.8), 0 24px 42px -20px rgba(0,0,0,.7);}
+.hero-cta-note{margin-top:14px;font-size:13.5px;line-height:1.5;font-weight:600;letter-spacing:-0.01em;color:var(--on-dark-3);}
 
 /* hero visual */
 .hero-visual{position:relative;}
@@ -469,7 +459,7 @@ button{font-family:inherit;}
 .hero-photo img{width:100%;aspect-ratio:4 / 4.5;object-fit:cover;object-position:50% 64%;}
 .hero-photo::after{
   content:"";position:absolute;inset:0;pointer-events:none;
-  background:linear-gradient(180deg,rgba(15,23,42,0) 52%,rgba(15,23,42,.62) 100%);
+  background:linear-gradient(180deg,rgba(15,23,42,0) 68%,rgba(15,23,42,.16) 100%);
 }
 
 .compare-card{
@@ -672,14 +662,11 @@ button{font-family:inherit;}
 }
 .svc-card h3{margin-top:6px;font-size:clamp(20px,2vw,24px);line-height:1.3;letter-spacing:-0.03em;color:var(--navy);}
 .svc-desc{margin-top:12px;font-size:15.5px;line-height:1.72;color:var(--ink-2);}
-.svc-points{margin-top:16px;padding-top:14px;border-top:1px solid var(--line);display:grid;gap:7px;}
+.svc-points{margin-top:16px;padding-top:14px;border-top:1px solid var(--line);display:grid;gap:7px;margin-bottom:14px;}
 .svc-points li{position:relative;padding-left:15px;font-size:14.5px;line-height:1.55;color:var(--ink-2);}
 .svc-points li::before{content:"";position:absolute;left:0;top:.62em;width:5px;height:5px;border-radius:50%;background:var(--gold);}
-.svc-no{margin-top:14px;padding:10px 12px;border-radius:10px;background:#F7F5EF;font-size:13px;line-height:1.6;color:var(--ink-3);}
+.svc-no{margin-top:auto;padding:10px 12px;border-radius:10px;background:#F7F5EF;font-size:13px;line-height:1.6;color:var(--ink-3);}
 .svc-no strong{color:var(--ink-2);font-weight:700;}
-.svc-price{margin-top:auto;padding-top:18px;display:flex;align-items:baseline;gap:8px;flex-wrap:wrap;}
-.svc-price strong{font-size:19px;font-weight:800;letter-spacing:-0.03em;color:var(--navy);}
-.svc-price span{font-size:12px;font-weight:700;color:var(--ink-3);}
 
 .process{margin-top:clamp(48px,6vw,80px);}
 .process-head h3{font-size:clamp(22px,2.4vw,28px);letter-spacing:-0.03em;color:var(--navy);}
@@ -714,6 +701,8 @@ button{font-family:inherit;}
 
 #pricing .sec-head{margin-bottom:clamp(20px,2.4vw,28px);}
 #pricing .sec-head .lead.diag-detail{margin-top:8px;font-size:clamp(15px,1.35vw,16.5px);line-height:1.7;font-weight:500;color:var(--ink-2);}
+#pricing .sec-head .lead strong{color:var(--navy);font-weight:800;}
+#pricing .sec-head .lead.diag-detail strong{color:var(--gold-deep);font-weight:800;}
 .pkg-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:0}
 .pkg-card{display:flex;flex-direction:column;background:#FBF6EC;border:1px solid rgba(200,169,106,.55);border-radius:var(--radius-lg);padding:clamp(24px,2.6vw,32px)}
 .pkg-card--master{background:var(--navy-2);border-color:rgba(200,169,106,.7)}
@@ -1011,14 +1000,68 @@ button{font-family:inherit;}
 .js .reveal.is-in{opacity:1;transform:none;}
 
 /* ============================================================
+   SAMPLE (원고 도입부 비교 · 가상 예시) + 중간 무료 진단 CTA
+   ============================================================ */
+.sample-block{
+  margin-top:clamp(44px,5vw,64px);
+  background:#fff;color:var(--ink);
+  border:1px solid rgba(200,169,106,.55);
+  border-radius:var(--radius-lg);
+  padding:clamp(24px,3.2vw,42px);
+  box-shadow:var(--shadow-card);
+}
+.sample-label{
+  display:flex;align-items:center;gap:12px;
+  font-family:var(--serif);font-size:12.5px;font-weight:600;letter-spacing:.18em;
+  text-transform:uppercase;color:var(--gold-deep);line-height:1.2;
+}
+.sample-label::before{content:"";width:24px;height:1px;background:currentColor;opacity:.6;}
+.sample-head h3{margin-top:12px;font-size:clamp(22px,2.6vw,32px);line-height:1.3;letter-spacing:-0.035em;color:var(--navy);}
+.sample-query{margin-top:10px;font-size:14.5px;font-weight:700;letter-spacing:-0.02em;color:var(--gold-deep);}
+.sample-grid{display:grid;grid-template-columns:minmax(0,.86fr) minmax(0,1.14fr);gap:clamp(14px,2vw,22px);margin-top:clamp(20px,2.6vw,30px);}
+.sample-col{border-radius:18px;padding:clamp(18px,2.2vw,28px);display:flex;flex-direction:column;}
+.sample-col--factory{background:var(--ivory);border:1px dashed #D8D1C1;}
+.sample-col--lian{background:var(--navy);border:1px solid rgba(200,169,106,.6);box-shadow:0 24px 50px -34px rgba(15,23,42,.75);}
+.sample-type{font-family:var(--serif);font-size:12px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;line-height:1.3;}
+.sample-col--factory .sample-type{color:var(--ink-3);}
+.sample-col--lian .sample-type{color:var(--gold-bright);}
+.sample-title{margin-top:10px;font-size:clamp(17px,1.75vw,20px);line-height:1.45;letter-spacing:-0.03em;font-weight:800;}
+.sample-col--factory .sample-title{color:var(--ink-2);}
+.sample-col--lian .sample-title{color:#FBF6EC;}
+.sample-body{margin-top:10px;font-size:15px;line-height:1.82;letter-spacing:-0.01em;word-break:keep-all;}
+.sample-col--factory .sample-body{color:var(--ink-3);}
+.sample-col--lian .sample-body{color:rgba(246,242,233,.92);}
+.sample-points{margin-top:16px;padding-top:14px;border-top:1px dashed #DCD5C4;display:grid;gap:6px;}
+.sample-col--lian .sample-points{border-top-color:rgba(246,242,233,.16);}
+.sample-points li{position:relative;padding-left:18px;font-size:13.5px;line-height:1.5;color:var(--ink-2);}
+.sample-points li::before{content:"×";position:absolute;left:2px;top:-1px;font-weight:700;font-size:16px;color:#ADA491;}
+.sample-col--lian .sample-points li{color:var(--on-dark-2);}
+.sample-col--lian .sample-points li::before{content:"✓";left:0;top:0;font-size:13px;color:var(--gold-bright);}
+.sample-note{margin-top:14px;font-size:12.5px;line-height:1.6;color:var(--ink-3);}
+
+.mid-cta{
+  margin-top:clamp(20px,2.6vw,28px);
+  display:flex;align-items:center;justify-content:space-between;gap:clamp(18px,3vw,40px);
+  padding:clamp(22px,2.8vw,34px) clamp(22px,3vw,40px);
+  background:var(--navy);
+  border:1px solid rgba(200,169,106,.55);
+  border-radius:22px;
+  box-shadow:0 28px 56px -40px rgba(15,23,42,.55);
+}
+.mid-cta-title{font-size:clamp(20px,2.2vw,26px);line-height:1.35;font-weight:800;letter-spacing:-0.03em;color:#FBF6EC;word-break:keep-all;}
+.mid-cta-sub{margin-top:8px;font-size:15px;line-height:1.65;color:var(--on-dark-2);word-break:keep-all;}
+.mid-cta-sub strong{color:var(--gold-bright);font-weight:700;}
+.mid-cta .btn{flex:none;}
+
+/* ============================================================
    RESPONSIVE
    ============================================================ */
 @media (min-width:960px){
   .hero-grid{grid-template-columns:minmax(0,1.06fr) minmax(0,.94fr);}
   .hero{padding-top:clamp(24px,3.2vw,48px);padding-bottom:clamp(24px,3vw,40px);}
   .hero-kicker{margin-bottom:14px;}
-  .hero-hook{margin-bottom:10px;}
-  .hero-sub{margin-top:18px;}
+  .hero-lead{margin-top:16px;}
+  .hero-sub{margin-top:12px;}
   .hero-actions{margin-top:24px;}
   .hero-photo img{aspect-ratio:auto;height:clamp(200px,36vh,400px);object-position:50% 62%;}
   .hero .compare-card{margin-top:-52px;padding:20px 20px 16px;}
@@ -1029,8 +1072,9 @@ button{font-family:inherit;}
   .hero .compare-card .compare-foot{margin-top:10px;padding-top:9px;}
 }
 @media (max-width:959px){
-  .hero-photo img{aspect-ratio:16 / 10;object-position:50% 66%;}
-  .compare-card{margin:-56px 0 0 auto;}
+  /* 모바일·태블릿: 위쪽 베이지 벽을 덜어 내고 노트북 네이버 화면이 크게 보이도록 크롭 */
+  .hero-photo img{aspect-ratio:16 / 10;object-position:50% 60%;transform:scale(1.15);transform-origin:50% 70%;}
+  .compare-card{margin:-24px 0 0 auto;}
   .about-photo{position:static;max-width:420px;}
   .faq-intro{position:static;}
 }
@@ -1074,6 +1118,8 @@ button{font-family:inherit;}
   .about-grid{grid-template-columns:1fr;}
   .about-photo{max-width:400px;margin-inline:auto;}
   .svc-grid{grid-template-columns:1fr;}
+  .sample-grid{grid-template-columns:1fr;}
+  .mid-cta{flex-direction:column;align-items:flex-start;}
   .steps{grid-template-columns:repeat(2,minmax(0,1fr));}
   .price-grid{grid-template-columns:1fr;}
   .package{flex-direction:column;align-items:flex-start;}
@@ -1089,11 +1135,14 @@ button{font-family:inherit;}
 @media (max-width:600px){
   :root{--gutter:18px;}
   body{font-size:16.5px;}
+  .hero h1{font-size:clamp(27px,8.4vw,34px);}
   .hero-actions .btn{flex:1 1 100%;}
-  .hero-photo img{aspect-ratio:16 / 11;}
-  .compare-card{width:100%;margin:-40px 0 0;padding:16px 14px 12px;}
+  .hero-photo img{aspect-ratio:16 / 11;object-position:50% 62%;transform:scale(1.3);transform-origin:50% 60%;}
+  .compare-card{width:100%;margin:-16px 0 0;padding:16px 14px 12px;}
   .trust-strip{grid-template-columns:1fr 1fr;gap:14px 16px;}
   .trust-strip span{font-size:14px;}
+  .mid-cta .btn{width:100%;}
+  .sample-block{padding:22px 18px;}
   .strength-grid,.steps,.blog-grid{grid-template-columns:1fr;}
   .field-row{grid-template-columns:1fr;}
   .area-facts{grid-template-columns:1fr;}
@@ -1227,8 +1276,8 @@ h3{line-height:1.42}
       <div class="hero-grid">
         <div class="hero-copy">
           <p class="hero-kicker">병원 콘텐츠 마케팅 · 병원성장 큐레이터</p>
-          <p class="hero-hook">“블로그 보고 환자가 내원한 적 있으신가요?”</p>
-          <h1 id="heroTitle">원장님의 진료 철학이<br>환자의 <em>신뢰</em>로 이어지도록</h1>
+          <h1 id="heroTitle">블로그 보고 <em>환자가</em><br>내원한 적 있으신가요?</h1>
+          <p class="hero-lead">원장님의 진료 철학이 <strong>환자의 신뢰</strong>로 이어지도록</p>
           <p class="hero-sub">원무행정 16년 차, 원무과장 출신 대표와 함께 네이버 플레이스·블로그·카페를 운영합니다. 의료광고법을 지키며 원장님의 이야기로 환자의 선택을 돕습니다.</p>
 
           <div class="hero-actions">
@@ -1238,6 +1287,7 @@ h3{line-height:1.42}
             </a>
             <a class="btn btn-outline-light" href="#contact-hospital">상담 문의하기</a>
           </div>
+          <p class="hero-cta-note">진단은 무료입니다 · 결과는 문서로 정리해 드립니다</p>
         </div>
 
         <div class="hero-visual">
@@ -1497,7 +1547,6 @@ h3{line-height:1.42}
             <li>발행 전 원장님 검수 · 의료광고법 사전 검수</li>
           </ul>
           <p class="svc-no"><strong>하지 않는 것</strong> · 치료 효과 보장, 환자 후기 각색, 실제로 없는 성과·수치</p>
-          <p class="svc-price"><strong>비용은 상담 후 안내</strong></p>
         </article>
 
         <article class="svc-card reveal">
@@ -1515,7 +1564,6 @@ h3{line-height:1.42}
             <li>환자가 궁금해하는 순서대로 정보 구성 점검</li>
           </ul>
           <p class="svc-no"><strong>하지 않는 것</strong> · 노출 순위 보장, 순위 조작, 대량 트래픽 주입</p>
-          <p class="svc-price"><strong>비용은 상담 후 안내</strong></p>
         </article>
 
         <article class="svc-card reveal">
@@ -1533,7 +1581,6 @@ h3{line-height:1.42}
             <li>광고처럼 읽히지 않는 자연스러운 언급</li>
           </ul>
           <p class="svc-no"><strong>하지 않는 것</strong> · 도배성 반복 게시, 대가성 표기 없는 체험 후기, 카페 규정을 우회하는 방식</p>
-          <p class="svc-price"><strong>비용은 상담 후 안내</strong></p>
         </article>
       </div>
 
@@ -1565,6 +1612,49 @@ h3{line-height:1.42}
           </li>
         </ol>
       </div>
+
+      <!-- 원고 도입부 샘플 (가상 예시 · 클라이언트 노출 없음) -->
+      <article class="sample-block reveal" aria-labelledby="sampleTitle">
+        <div class="sample-head">
+          <p class="sample-label">SAMPLE · 원고 도입부 비교</p>
+          <h3 id="sampleTitle">같은 검색어로 쓴 두 편의 첫 문단</h3>
+          <p class="sample-query">환자 검색어 · “병원 처음 갈 때 뭐부터 하나요?”</p>
+        </div>
+        <div class="sample-grid">
+          <div class="sample-col sample-col--factory">
+            <p class="sample-type">흔한 병원 블로그</p>
+            <h4 class="sample-title">○○의원 진료 안내 및 시설 소개</h4>
+            <p class="sample-body">○○의원은 넓고 쾌적한 시설과 최신 의료 장비를 갖추고 있습니다. 풍부한 경험을 바탕으로 환자 한 분 한 분께 정성을 다해 진료합니다. 진료 시간과 예약 방법은 홈페이지를 참고해 주시기 바라며, 앞으로도 환자 중심의 진료로 보답하겠습니다. …</p>
+            <ul class="sample-points">
+              <li>병원 이름만 바꿔 끼우는 소개 문장</li>
+              <li>검색한 사람의 질문에는 답하지 않음</li>
+            </ul>
+          </div>
+          <div class="sample-col sample-col--lian">
+            <p class="sample-type">리안의 사람 냄새 글</p>
+            <h4 class="sample-title">병원 처음 갈 때, 뭐부터 챙겨야 하나요?</h4>
+            <p class="sample-body">처음 가는 병원 문 앞에서는 누구나 한 번쯤 걸음을 멈춥니다. 어디로 들어가야 할지, 접수부터 해야 하는지, 신분증은 챙겨야 하는지 괜히 휴대폰만 들여다보게 되죠. 원무과 접수 창구에서 16년 동안 가장 많이 들은 첫 질문도 “처음 왔는데 어디로 가야 하나요?”였습니다. 그래서 오늘은 접수 창구에서 안내해 드리는 순서 그대로, 처음 오신 분들이 미리 알아 두면 마음이 한결 편해지는 것들을 정리해 드립니다. 진료실에서는 언제부터, 어떤 상황에서 가장 불편했는지 차분히 여쭤봅니다. 궁금한 점은 메모해 두셨다가 진료 중에 편하게 물어보세요. …</p>
+            <ul class="sample-points">
+              <li>접수 창구에서 들은 환자의 말에서 시작</li>
+              <li>원장님의 진료 기준을 환자의 말투로</li>
+              <li>발행 전 의료광고법 표현 사전 검수</li>
+            </ul>
+          </div>
+        </div>
+        <p class="sample-note">가상의 예시입니다. 실제 원고는 원장님의 진료 기준을 확인한 뒤 작성하고, 발행 전 의료광고법 표현을 검수합니다.</p>
+      </article>
+
+      <!-- 중간 무료 진단 CTA -->
+      <div class="mid-cta reveal">
+        <div class="mid-cta-copy">
+          <p class="mid-cta-title">먼저 무료 진단으로 지금 상태를 확인해 보세요</p>
+          <p class="mid-cta-sub">현재 플레이스·블로그·카페 노출 상태와 먼저 손볼 우선순위를 문서로 정리해 드립니다. <strong>진단은 무료입니다.</strong></p>
+        </div>
+        <a class="btn btn-gold" href="/diagnosis/">
+          우리 병원 무료 진단 받기
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </a>
+      </div>
     </div>
   </section>
 
@@ -1574,9 +1664,8 @@ h3{line-height:1.42}
       <div class="sec-head reveal">
         <p class="sec-label"><b>05</b> PRICING</p>
         <h2 id="pricingTitle">비용 안내</h2>
-        <p class="lead">비용은 상담 후 안내드립니다.</p>
-        <p class="lead"><strong>무료 진단 후, 맞는 패키지와 비용을 문서로 제안드립니다.</strong></p>
-        <p class="lead diag-detail">진단 문서에는 현재 플레이스·블로그·카페 노출 상태 점검과 먼저 손볼 우선순위가 담깁니다.</p>
+        <p class="lead"><strong>비용은 무료 진단 후 맞춤 문서로 안내드립니다.</strong></p>
+        <p class="lead diag-detail"><strong>진단은 무료입니다.</strong> 현재 플레이스·블로그·카페 노출 상태 점검과 먼저 손볼 우선순위를 문서로 정리해 드립니다.</p>
       </div>
 
       <div class="pkg-grid">
@@ -1873,7 +1962,7 @@ h3{line-height:1.42}
           <details class="faq-item reveal">
             <summary>계약 기간과 비용은 어떻게 되나요?</summary>
             <div class="faq-answer">
-              <p>비용은 진료과목과 지역 경쟁도, 필요한 채널에 따라 달라 상담 후 안내드립니다. 월간 패키지로 정리해 안내드리며, 계약 기간도 상담 때 함께 정합니다.</p>
+              <p>비용은 진료과목과 지역 경쟁도, 필요한 채널에 따라 달라, 무료 진단 후 맞춤 문서로 안내드립니다. 월간 패키지로 정리해 안내드리며, 계약 기간도 상담 때 함께 정합니다.</p>
             </div>
           </details>
 
