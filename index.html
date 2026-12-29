@@ -1254,6 +1254,16 @@ h3{line-height:1.42}
     })(window, document, "clarity", "script", "1007bh62vjt");
 </script>
 
+
+<style>
+.rissi-float{position:fixed;right:18px;bottom:18px;z-index:60;width:104px;text-align:center}
+.rissi-float video{width:104px;height:104px;object-fit:cover;border-radius:50%;border:3px solid #fff;box-shadow:0 10px 28px rgba(30,20,60,.22);background:#FAF9F6}
+.rissi-float a{display:block;margin-top:6px;background:#2B1B4A;color:#fff;font-size:13px;font-weight:700;padding:8px 10px;border-radius:999px;text-decoration:none}
+.rissi-water{margin:16px 0 4px;border-radius:18px;overflow:hidden}
+.rissi-water video{width:100%;display:block}
+.rissi-sound{margin-top:8px;border:1px solid #d8d2e6;background:#fff;border-radius:999px;padding:7px 14px;font-size:13px;cursor:pointer}
+@media(max-width:640px){.rissi-float{width:82px;right:12px;bottom:12px}.rissi-float video{width:82px;height:82px}}
+</style>
 </head>
 
 <body id="top">
@@ -1411,6 +1421,8 @@ h3{line-height:1.42}
             <li>원장님의 진료 철학을 환자의 말투로 풀어</li>
             <li>다시 찾아 읽게 되는 정보성 원고</li>
           </ul>
+          <div class="rissi-water"><video id="rissiWater" src="assets/rissi-watering.mp4" autoplay muted loop playsinline></video></div>
+          <button class="rissi-sound" type="button" onclick="var v=document.getElementById('rissiWater');v.muted=!v.muted;this.textContent=v.muted?'🔊 리씨 소리 켜기':'🔇 소리 끄기'">🔊 리씨 소리 켜기</button>
           <p class="contrast-result">환자가 스스로 판단하고, 병원을 신뢰하게 됩니다.</p>
         </article>
       </div>
@@ -2788,5 +2800,6 @@ h3{line-height:1.42}
   });
 })();
 </script>
+<div class="rissi-float"><video src="assets/rissi-waving.mp4" autoplay muted loop playsinline aria-label="인사하는 리씨"></video><a href="/diagnosis/">무료 진단</a></div>
 </body>
 </html>
