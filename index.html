@@ -1278,7 +1278,8 @@ h3{line-height:1.42}
 /* 모바일 검은 화면 방지 수정안 */
 html{background:#FAF9F6 !important;color-scheme:light only}
 .site-header{background:#FAF9F6 !important}
-.nav a{color:#141A2B !important;background:#fff !important}
+.nav a{color:#141A2B !important;background:transparent !important}
+@media(max-width:900px){.nav a{background:#fff !important}.nav a.is-active{background:#0F172A !important;color:#F6F2E9 !important}}
 .nav a.is-active{background:#0F172A !important;color:#F6F2E9 !important}
 .hero-photo{background:#F3EFE6 !important}
 .hero-photo img{filter:none !important;opacity:1 !important}
