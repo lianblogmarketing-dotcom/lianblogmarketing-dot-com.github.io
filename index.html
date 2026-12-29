@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="naver-site-verification" content="bf0932511b05fcc1dd4409accbba3e21c6121f9f" />
 <meta name="naver-site-verification" content="3ca050efb00e502cf037dd46801bc8bcfa67e20f" />
-<meta name="color-scheme" content="light">
+<meta name="color-scheme" content="light only">
 <meta name="theme-color" content="#FAF9F6">
 
 <title>병원 마케팅 | 병의원 네이버 플레이스·블로그·카페 대행 리안마케팅</title>
@@ -215,6 +215,7 @@
    단일 파일 · 외부 요청 없음 · Pretendard / Bodoni Moda
    ============================================================ */
 :root{
+  color-scheme:light only;
   --navy:#0F172A;
   --navy-2:#161D3A;
   --navy-3:#1E2949;
@@ -312,7 +313,7 @@ button{font-family:inherit;}
 .sec-head .lead{margin-top:18px;font-size:clamp(16px,1.5vw,18.5px);line-height:1.78;color:var(--ink-2);max-width:60ch;}
 .section--navy .sec-head h2{color:var(--on-dark);}
 .section--navy .sec-head .lead{color:var(--on-dark-2);}
-.hl{background:linear-gradient(transparent 62%, rgba(200,169,106,.36) 62%);padding-inline:2px;}
+.hl{background:linear-gradient(transparent 62%, rgba(231,206,151,.85) 62%);color:inherit;padding-inline:2px;}
 .section--navy .hl{background:none;color:var(--gold-bright);}
 
 /* ---------- buttons ---------- */
@@ -346,14 +347,12 @@ button{font-family:inherit;}
    ============================================================ */
 .site-header{
   position:sticky;top:0;z-index:100;
-  background:rgba(250,249,246,.88);
-  -webkit-backdrop-filter:saturate(1.5) blur(14px);
-  backdrop-filter:blur(14px);
+  background:#FAF9F6;
   border-bottom:1px solid rgba(15,23,42,.08);
   transition:background-color .25s ease, box-shadow .25s ease;
 }
 .site-header.is-scrolled{
-  background:rgba(250,249,246,.96);
+  background:#FAF9F6;
   box-shadow:0 12px 34px -30px rgba(15,23,42,.55);
 }
 .header-inner{display:flex;align-items:center;gap:22px;min-height:72px;}
@@ -453,7 +452,7 @@ button{font-family:inherit;}
 .hero-visual{position:relative;}
 .hero-photo{
   position:relative;margin:0;border-radius:22px;overflow:hidden;
-  border:1px solid rgba(246,242,233,.2);background:var(--navy-3);
+  border:1px solid rgba(246,242,233,.2);background:#F3EFE6;
   box-shadow:0 40px 80px -40px rgba(0,0,0,.75);
 }
 .hero-photo img{width:100%;aspect-ratio:4 / 4.5;object-fit:cover;object-position:50% 64%;}
@@ -1073,7 +1072,7 @@ button{font-family:inherit;}
 }
 @media (max-width:959px){
   /* 모바일·태블릿: 위쪽 베이지 벽을 덜어 내고 노트북 네이버 화면이 크게 보이도록 크롭 */
-  .hero-photo img{aspect-ratio:16 / 10;object-position:50% 60%;transform:scale(1.15);transform-origin:50% 70%;}
+  .hero-photo img{aspect-ratio:16 / 11;object-position:50% 50%;}
   .compare-card{margin:-24px 0 0 auto;}
   .about-photo{position:static;max-width:420px;}
   .faq-intro{position:static;}
@@ -1105,7 +1104,7 @@ button{font-family:inherit;}
   .nav a{
     flex:0 0 auto;scroll-snap-align:start;
     padding:7px 13px;border:1px solid var(--line);border-radius:999px;
-    background:#fff;font-size:14.5px;font-weight:600;color:var(--ink-2);
+    background:#fff;font-size:14.5px;font-weight:700;color:#141A2B;
   }
   .nav a::after{display:none;}
   .nav a.is-active{background:var(--navy);border-color:var(--navy);color:var(--on-dark);}
@@ -1137,7 +1136,7 @@ button{font-family:inherit;}
   body{font-size:16.5px;}
   .hero h1{font-size:clamp(27px,8.4vw,34px);}
   .hero-actions .btn{flex:1 1 100%;}
-  .hero-photo img{aspect-ratio:16 / 11;object-position:50% 62%;transform:scale(1.3);transform-origin:50% 60%;}
+  .hero-photo img{aspect-ratio:16 / 11;object-position:50% 50%;}
   .compare-card{width:100%;margin:-16px 0 0;padding:16px 14px 12px;}
   .trust-strip{grid-template-columns:1fr 1fr;gap:14px 16px;}
   .trust-strip span{font-size:14px;}
@@ -1309,7 +1308,7 @@ h3{line-height:1.42}
 
         <div class="hero-visual">
           <figure class="hero-photo">
-            <img src="/assets/office-laptop-closeup.jpg" width="1086" height="1448" alt="리안마케팅 작업실 책상 위 노트북 — 네이버 화면이 열려 있고 머그컵과 수첩, 펜꽂이가 놓인 자리" fetchpriority="high" loading="eager">
+            <img src="/assets/office-laptop-mobile.jpg" srcset="/assets/office-laptop-mobile.jpg 1020w, /assets/office-laptop-closeup.jpg 1086w" sizes="(max-width:959px) 100vw, 560px" width="1020" height="752" decoding="sync" alt="리안마케팅 작업실 책상 위 노트북 — 네이버 화면이 열려 있고 머그컵과 수첩, 펜꽂이가 놓인 자리" fetchpriority="high" loading="eager">
           </figure>
 
           <aside class="compare-card" aria-label="원고 비교 예시">
