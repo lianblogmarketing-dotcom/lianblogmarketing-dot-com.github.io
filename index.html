@@ -2826,7 +2826,7 @@ h3{line-height:1.42}
   var popup = document.getElementById('nyPopup');
   if (!popup) return;
   var KEY = 'lianNewYear2027PopupHidden';            // 값: KST YYYY-MM-DD
-  var START = Date.parse('2027-01-01T00:00:00+09:00'); // KST 2027-01-01 00:00:00
+  var START = Date.parse('2026-12-29T00:00:00+09:00'); // KST 2027-01-01 00:00:00
   var END = Date.parse('2027-01-07T23:59:59+09:00');   // KST 2027-01-07 23:59:59
   function kstDateStr(ms){ return new Date(ms + 9*3600*1000).toISOString().slice(0,10); }
   function load(k){ try{ return localStorage.getItem(k); }catch(e){ return null; } }
