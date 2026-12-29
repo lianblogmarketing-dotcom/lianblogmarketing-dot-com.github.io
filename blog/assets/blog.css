@@ -3,6 +3,7 @@
    lianmarketing.com 디자인 시스템 · 외부 요청 없음
    ============================================================ */
 :root{
+  color-scheme:light only;
   --bg:#FAF9F6;
   --card:#FFFFFF;
   --ink:#141A2B;
@@ -91,13 +92,13 @@ button{font-family:inherit;}
    ============================================================ */
 .site-header{
   position:sticky;top:0;z-index:100;
-  background:rgba(250,249,246,.86);
+  background:#FAF9F6;
   -webkit-backdrop-filter:saturate(1.6) blur(14px);
   backdrop-filter:saturate(1.6) blur(14px);
   border-bottom:1px solid transparent;
   transition:border-color .25s ease,box-shadow .25s ease,background-color .25s ease;
 }
-.site-header.is-scrolled{border-bottom-color:var(--lav-line);background:rgba(250,249,246,.94);box-shadow:0 10px 30px -28px rgba(15,23,42,.55);}
+.site-header.is-scrolled{border-bottom-color:var(--lav-line);background:#FAF9F6;box-shadow:0 10px 30px -28px rgba(15,23,42,.55);}
 .header-inner{display:flex;align-items:center;justify-content:space-between;gap:18px;min-height:70px;}
 .brand{display:inline-flex;align-items:center;gap:11px;padding:6px 0;}
 .brand-mark{width:auto;height:36.5px;flex:none;object-fit:contain;filter:drop-shadow(0 5px 8px rgba(15,23,42,.16));}
@@ -147,7 +148,7 @@ button{font-family:inherit;}
   .nav a{
     flex:0 0 auto;font-size:14.5px;font-weight:600;
     padding:8px 11px;border:1px solid var(--lav-line);border-radius:999px;
-    background:rgba(255,255,255,.72);color:var(--ink-2);
+    background:#fff;color:#141A2B;
     white-space:nowrap;scroll-snap-align:start;
   }
   .nav a::after{display:none !important;}
