@@ -447,6 +447,19 @@ button{font-family:inherit;}
 }
 .hero-actions .btn-gold:hover{box-shadow:0 0 0 1px rgba(231,206,151,.8), 0 24px 42px -20px rgba(0,0,0,.7);}
 .hero-cta-note{margin-top:14px;font-size:13.5px;line-height:1.5;font-weight:600;letter-spacing:-0.01em;color:var(--on-dark-3);}
+.hero-case-link{
+  display:inline-block;
+  margin-top:2px;min-height:44px;padding:10px 2px 10px 0;
+  font-size:clamp(14px,1.12vw,15.5px);line-height:24px;font-weight:700;letter-spacing:-0.02em;
+  color:var(--gold-bright);
+  text-decoration:underline;text-decoration-color:rgba(231,206,151,.42);text-decoration-thickness:1px;text-underline-offset:5px;
+  transition:color .2s ease, text-decoration-color .2s ease;
+}
+.hero-case-link:hover,.hero-case-link:focus-visible{color:var(--on-dark);text-decoration-color:rgba(246,242,233,.7);}
+.hero-case-link:focus-visible{outline:2px solid var(--gold-bright);outline-offset:4px;border-radius:4px;}
+.hero-case-link .nowrap{white-space:nowrap;}
+@media (max-width:640px){.hero-case-link{padding-right:76px;}}
+@media (max-width:380px){.hero-case-link{padding-right:80px;}}
 
 /* hero visual */
 .hero-visual{position:relative;}
@@ -646,10 +659,22 @@ a.strength-card:hover .strength-more svg,a.strength-card:focus-visible .strength
 .case-num{font-family:var(--serif);font-size:13px;font-weight:700;letter-spacing:.14em;color:var(--gold-deep)}
 .case-card h3{margin-top:14px;font-size:21px;line-height:1.4;color:var(--navy);word-break:keep-all}
 .case-card p{margin-top:12px;font-size:15.5px;line-height:1.8;color:var(--ink-2);word-break:keep-all}
-.case-closing{grid-column:span 2;display:flex;align-items:center;justify-content:center;text-align:center;background:rgba(251,246,236,.07);border:1px solid rgba(200,169,106,.65);border-radius:var(--radius-lg);padding:clamp(26px,3vw,40px)}
+.case-card--story{grid-column:1 / -1;display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.55fr);gap:clamp(24px,3.2vw,52px);align-items:start}
+.case-card--story .case-story-head h3{margin-top:16px;font-size:clamp(23px,2.4vw,32px);line-height:1.34;letter-spacing:-0.03em}
+.case-story-steps{display:grid}
+.case-step{padding:18px 0;border-top:1px solid rgba(200,169,106,.32)}
+.case-step:first-child{border-top:0;padding-top:0}
+.case-step:last-child{padding-bottom:0}
+.case-step h4{margin:0;font-size:16.5px;line-height:1.5;font-weight:800;letter-spacing:-0.02em;color:var(--navy);word-break:keep-all}
+.case-step h4 .nowrap{white-space:nowrap}
+.case-step-key{font-family:var(--serif);font-weight:700;letter-spacing:.01em;color:var(--gold-deep)}
+.case-card--story .case-step p{margin-top:8px;font-size:16px;line-height:1.82;color:var(--ink-2);word-break:keep-all}
+.case-step strong{color:var(--navy);font-weight:800;background:linear-gradient(transparent 72%, rgba(231,206,151,.5) 0);padding:0 1px}
+.case-closing{grid-column:1 / -1;display:flex;align-items:center;justify-content:center;text-align:center;background:rgba(251,246,236,.07);border:1px solid rgba(200,169,106,.65);border-radius:var(--radius-lg);padding:clamp(26px,3vw,40px)}
 .case-closing p{max-width:640px;font-size:clamp(19px,2.2vw,25px);line-height:1.65;font-weight:700;color:#FBF6EC;word-break:keep-all}
 @media (max-width:1024px){.case-grid{grid-template-columns:repeat(2,1fr)}}
-@media (max-width:640px){.case-grid{grid-template-columns:1fr}.case-closing{grid-column:auto}}
+@media (max-width:900px){.case-card--story{grid-template-columns:1fr;gap:22px}}
+@media (max-width:640px){.case-grid{grid-template-columns:1fr}.case-closing{grid-column:auto}.case-card--story{gap:20px}.case-card--story .case-story-head h3{margin-top:12px;font-size:24px;line-height:1.36}.case-step{padding:16px 0}.case-step h4{font-size:16px}.case-card--story .case-step p{font-size:15.5px;line-height:1.8;margin-top:7px}}
 .svc-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(14px,2vw,22px);}
 .svc-card{
   display:flex;flex-direction:column;
@@ -1341,6 +1366,7 @@ html{background:#FAF9F6 !important;color-scheme:light only}
             <a class="btn btn-outline-light" href="#contact-hospital">상담 문의하기</a>
           </div>
           <p class="hero-cta-note">진단은 무료입니다 · 결과는 문서로 정리해 드립니다</p>
+          <a class="hero-case-link" href="#cases">블로그 재운영 3개월도 안 돼 환자가 진짜 내원했어요 <span class="nowrap">· 사례 보기 →</span></a>
         </div>
 
         <div class="hero-visual">
@@ -1536,10 +1562,29 @@ html{background:#FAF9F6 !important;color-scheme:light only}
         <h2 id="casesTitle">원장님들이 처음엔<br>반신반의하셨어요</h2>
       </div>
       <div class="case-grid">
-        <article class="case-card reveal">
-          <span class="case-num">CASE 01 · 천안 OO의원</span>
-          <h3>블로그를 멈췄던 병원</h3>
-          <p>의료법 위반 신고로 블로그를 멈췄던 병원. 원장님 스토리로 다시 운영하자 3개월도 안 돼 블로그 보고 환자가 왔다는 연락이 왔습니다.</p>
+        <article class="case-card case-card--story reveal">
+          <div class="case-story-head">
+            <span class="case-num">CASE 01 · 시흥 OO피부과의원</span>
+            <h3>블로그를 멈췄던 병원, 다시 열기까지</h3>
+          </div>
+          <div class="case-story-steps">
+            <div class="case-step">
+              <h4><span class="case-step-key">시작</span> · 블로그는 다시 안 하겠다고 하셨어요</h4>
+              <p>의료법 위반 신고로 블로그를 멈춘 뒤, 다시 할 생각은 전혀 없으셨던 원장님. 리안을 찾으신 것도 단지 플레이스만 맡기려는 것이었습니다.</p>
+            </div>
+            <div class="case-step">
+              <h4><span class="case-step-key">리안이 바꾼 것</span> · <span class="nowrap">설문지 1·2·3차와</span> 철학글 초본 2편</h4>
+              <p>플레이스만으로는 부족해 블로그가 함께 가야 도움이 된다고 안내드렸습니다. 불신이 컸던 원장님께 바로 계약부터 권하지 않고, 1·2·3차 설문지에 직접 적어 주신 이야기를 바탕으로 원장님 진료 철학글 초본 2편을 먼저 보여 드렸고, 그때 처음으로 긍정적인 반응을 주셨습니다.</p>
+            </div>
+            <div class="case-step">
+              <h4><span class="case-step-key">3개월도 안 된 변화</span> · 진료실 안에서 나온 한마디</h4>
+              <p>그렇게 다시 시작한 지 3개월도 안 돼, 진료 중에 환자가 직접 <strong>“저 원장님 블로그 보고 왔어요”</strong>라고 말씀하셨습니다.</p>
+            </div>
+            <div class="case-step">
+              <h4><span class="case-step-key">리안의 생각</span></h4>
+              <p>솔직히 많은 원장님들도 블로그 마케팅을 하긴 하지만, 정작 환자가 보고 찾아오는 순간을 직접 겪어 보지 못해 마케팅을 더 못 믿으시는 건지도 모르겠습니다.</p>
+            </div>
+          </div>
         </article>
         <article class="case-card reveal">
           <span class="case-num">CASE 02 · 양주 OO의원</span>
