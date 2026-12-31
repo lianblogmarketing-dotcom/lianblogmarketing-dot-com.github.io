@@ -378,7 +378,7 @@ button{font-family:inherit;}
 .nav a:hover::after,.nav a.is-active::after{transform:scaleX(1);}
 
 .header-cta{
-  flex:none;display:inline-flex;align-items:center;gap:8px;
+  flex:none;display:inline-flex;align-items:center;gap:8px;min-height:44px;
   padding:11px 19px;border-radius:999px;
   background:var(--navy);color:var(--on-dark);
   font-size:15px;font-weight:700;letter-spacing:-0.02em;white-space:nowrap;
@@ -567,6 +567,12 @@ button{font-family:inherit;}
 .strength-card .num{font-family:var(--serif);font-size:13.5px;font-weight:600;letter-spacing:.12em;color:var(--gold-deep);}
 .strength-card h3{margin-top:12px;font-size:18.5px;line-height:1.36;letter-spacing:-0.03em;color:var(--navy);}
 .strength-card p{margin-top:10px;font-size:15px;line-height:1.68;color:var(--ink-2);}
+a.strength-card{display:block;color:inherit;text-decoration:none;cursor:pointer;transition:transform .2s ease,box-shadow .2s ease,border-color .2s ease;}
+a.strength-card:hover,a.strength-card:focus-visible{transform:translateY(-3px);border-color:#E2D3AE;box-shadow:0 18px 38px -28px rgba(15,23,42,.45);}
+a.strength-card:focus-visible{outline:2px solid var(--gold);outline-offset:2px;}
+.strength-more{display:inline-flex;align-items:center;gap:5px;margin-top:14px;font-size:13.5px;font-weight:700;line-height:1;color:var(--gold-deep);letter-spacing:-.01em;}
+.strength-more svg{transition:transform .2s ease;}
+a.strength-card:hover .strength-more svg,a.strength-card:focus-visible .strength-more svg{transform:translateX(3px);}
 
 .philosophy{
   position:relative;overflow:hidden;
@@ -1268,11 +1274,11 @@ h3{line-height:1.42}
 .ny-popup__box{position:relative;display:flex;flex-direction:column;max-width:100%;max-height:calc(100vh - 32px);background:#FAF9F6;border-radius:20px;overflow:hidden;box-shadow:0 24px 60px rgba(15,23,42,.32)}
 .ny-popup__box:focus{outline:none}
 .ny-popup__img{display:block;width:auto;height:auto;max-width:min(420px,88vw);max-height:75vh;object-fit:contain}
-.ny-popup__x{position:absolute;top:10px;right:10px;z-index:2;width:36px;height:36px;padding:0;border:none;border-radius:50%;background:rgba(255,255,255,.9);color:#0F172A;font-size:22px;line-height:1;cursor:pointer;display:flex;align-items:center;justify-content:center;box-shadow:0 2px 8px rgba(15,23,42,.2)}
-.ny-popup__bar{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:11px 16px;background:#fff;border-top:1px solid #ECE6DA}
-.ny-popup__today{display:inline-flex;align-items:center;gap:8px;font-size:13.5px;color:#334155;cursor:pointer;user-select:none}
-.ny-popup__today input{width:16px;height:16px;margin:0;accent-color:#0F172A}
-.ny-popup__close{border:none;background:#0F172A;color:#fff;font-size:13.5px;font-weight:700;padding:8px 18px;border-radius:999px;cursor:pointer}
+.ny-popup__x{position:absolute;top:8px;right:8px;z-index:2;width:44px;height:44px;padding:0;border:none;border-radius:50%;background:rgba(255,255,255,.92);color:#0F172A;font-size:24px;line-height:1;cursor:pointer;display:flex;align-items:center;justify-content:center;box-shadow:0 2px 8px rgba(15,23,42,.2)}
+.ny-popup__bar{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:6px 10px 6px 16px;background:#fff;border-top:1px solid #ECE6DA}
+.ny-popup__today{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 4px;font-size:13.5px;color:#334155;cursor:pointer;user-select:none}
+.ny-popup__today input{width:18px;height:18px;margin:0;accent-color:#0F172A}
+.ny-popup__close{display:inline-flex;align-items:center;justify-content:center;min-width:72px;min-height:44px;padding:0 20px;border:none;background:#0F172A;color:#fff;font-size:14px;font-weight:700;line-height:1;border-radius:999px;cursor:pointer}
 </style>
 <style>
 /* 모바일 검은 화면 방지 수정안 */
@@ -1339,7 +1345,7 @@ html{background:#FAF9F6 !important;color-scheme:light only}
 
         <div class="hero-visual">
           <figure class="hero-photo">
-            <img src="/assets/office-laptop-mobile.jpg" srcset="/assets/office-laptop-mobile.jpg 1020w, /assets/office-laptop-closeup.jpg 1086w" sizes="(max-width:959px) 100vw, 560px" width="1020" height="752" decoding="sync" alt="리안마케팅 작업실 책상 위 노트북 — 네이버 화면이 열려 있고 머그컵과 수첩, 펜꽂이가 놓인 자리" fetchpriority="high" loading="eager">
+            <img src="/assets/office-laptop-mobile.webp" srcset="/assets/office-laptop-mobile.webp 1020w, /assets/office-laptop-closeup.webp 1086w" sizes="(max-width:959px) 100vw, 560px" width="1020" height="752" decoding="async" alt="리안마케팅 작업실 책상 위 노트북 — 네이버 화면이 열려 있고 머그컵과 수첩, 펜꽂이가 놓인 자리" fetchpriority="high" loading="eager">
           </figure>
 
           <aside class="compare-card" aria-label="원고 비교 예시">
@@ -1446,28 +1452,32 @@ html{background:#FAF9F6 !important;color-scheme:light only}
         </article>
       </div>
 
-      <div class="rissi-water"><img src="assets/rissi-watering-transparent.webp?v=2" alt="블로그 씨앗에 물 주는 리씨" class="rissi-watering-img" width="540" height="324"></div>
+      <div class="rissi-water"><img data-src="assets/rissi-watering-transparent.webp?v=3" alt="블로그 씨앗에 물 주는 리씨" class="rissi-watering-img" width="540" height="324" loading="lazy" decoding="async"></div>
       <div class="strength-grid">
-        <article class="strength-card reveal">
+        <a class="strength-card reveal" href="#about">
           <span class="num">01</span>
           <h3>병원 현장 이해도</h3>
           <p>원무행정 16년, 원무과장 출신 대표가 환자가 실제로 궁금해하는 지점에서 시작합니다.</p>
-        </article>
-        <article class="strength-card reveal">
+          <span class="strength-more">대표 소개 보기<svg width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+        </a>
+        <a class="strength-card reveal" href="#services">
           <span class="num">02</span>
           <h3>철저한 의료광고법 준수</h3>
           <p>치료효과 보장·과장·비교 표현을 발행 전에 걸러냅니다.</p>
-        </article>
-        <article class="strength-card reveal">
+          <span class="strength-more">제공 서비스 보기<svg width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+        </a>
+        <a class="strength-card reveal" href="#contact-hospital">
           <span class="num">03</span>
           <h3>대표 1:1 전담 밀착 케어</h3>
           <p>상담·전략·검수·보고는 담당자가 바뀌지 않고 대표가 1:1로 챙깁니다.</p>
-        </article>
-        <article class="strength-card reveal">
+          <span class="strength-more">상담 문의하기<svg width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+        </a>
+        <a class="strength-card reveal" href="#cases">
           <span class="num">04</span>
           <h3>꾸준한 검색 노출과 브랜딩</h3>
           <p>플레이스·블로그·카페에 신뢰를 쌓아 오래 남는 자산으로 만듭니다.</p>
-        </article>
+          <span class="strength-more">환자 사례 보기<svg width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+        </a>
       </div>
 
       <figure class="philosophy reveal">
@@ -2820,12 +2830,12 @@ html{background:#FAF9F6 !important;color-scheme:light only}
   });
 })();
 </script>
-<div class="rissi-float"><img src="assets/rissi-waving-transparent.webp" alt="인사하는 리씨" class="rissi-waving-img" width="236" height="420"><a href="/diagnosis/">무료 진단</a></div>
+<div class="rissi-float"><img src="assets/rissi-waving-transparent.webp?v=2" alt="인사하는 리씨" class="rissi-waving-img" width="120" height="214" decoding="async"><a href="/diagnosis/">무료 진단</a></div>
 <!-- 2027 새해 인사 팝업 (미리보기 전용 추가): KST 2027-01-01 00:00:00 ~ 2027-01-07 23:59:59 자동 표시, ?popup=1 이면 날짜 무관 표시 -->
 <div class="ny-popup" id="nyPopup" role="dialog" aria-modal="true" aria-label="2027년 새해 인사" hidden>
   <div class="ny-popup__box" tabindex="-1">
     <button class="ny-popup__x" type="button" aria-label="팝업 닫기">&times;</button>
-    <img class="ny-popup__img" src="assets/rissi-newyear-2027.jpg" alt="2027년, 리씨와 함께 자라요. 새해 복 많이 받으세요" width="1088" height="1360">
+    <img class="ny-popup__img" data-src="assets/rissi-newyear-2027.webp" alt="2027년, 리씨와 함께 자라요. 새해 복 많이 받으세요" width="1088" height="1360" decoding="async">
     <div class="ny-popup__bar">
       <label class="ny-popup__today"><input type="checkbox" id="nyPopupToday"> 오늘 하루 보지 않기</label>
       <button class="ny-popup__close" type="button">닫기</button>
@@ -2843,13 +2853,28 @@ html{background:#FAF9F6 !important;color-scheme:light only}
   function load(k){ try{ return localStorage.getItem(k); }catch(e){ return null; } }
   function save(k, v){ try{ if (v === null) localStorage.removeItem(k); else localStorage.setItem(k, v); }catch(e){} }
   function forced(){ try{ return new URLSearchParams(location.search).get('popup') === '1'; }catch(e){ return false; } }
+  function isAdOrSocialVisit(){
+    try{
+      var p = new URLSearchParams(location.search);
+      var um = (p.get('utm_medium') || '').toLowerCase();
+      var us = (p.get('utm_source') || '').toLowerCase();
+      if (um === 'paid' || um.indexOf('paid') === 0) return true; // 광고 유입
+      if (us === 'ig' || us === 'instagram' || us === 'meta' || us === 'fb' || us === 'facebook') return true;
+      var ref = (document.referrer || '').toLowerCase();
+      if (ref.indexOf('instagram.com') !== -1 || ref.indexOf('facebook.com') !== -1) return true; // 인스타·페이스북 인앱
+    }catch(e){}
+    return false;
+  }
   function shouldShow(){
+    if (isAdOrSocialVisit()) return false;             // 광고·SNS 유입에는 새해 팝업 없이 본문부터 보여준다
     if (forced()) return true;                         // 미리보기 테스트용: 날짜 무관
     var now = Date.now();
     if (now < START || now > END) return false;         // 기간 밖이면 자동 숨김(1/8 00:00부터)
     return load(KEY) !== kstDateStr(now);              // 오늘 하루 보지 않기
   }
+  var popupImg = popup.querySelector('.ny-popup__img');
   function open(){
+    if (popupImg && !popupImg.getAttribute('src') && popupImg.getAttribute('data-src')) popupImg.src = popupImg.getAttribute('data-src'); // 팝업이 실제 열릴 때만 이미지 로드
     popup.hidden = false;
     var box = popup.querySelector('.ny-popup__box');
     if (box) { try { box.focus({preventScroll:true}); } catch(e){} }
@@ -2866,6 +2891,22 @@ html{background:#FAF9F6 !important;color-scheme:light only}
   popup.addEventListener('click', function(e){ if (e.target === popup) close(); }); // 어두운 바깥 클릭
   document.addEventListener('keydown', function(e){ if (!popup.hidden && (e.key === 'Escape' || e.key === 'Esc')) close(); });
   if (shouldShow()) open();
+})();
+</script>
+<script>
+/* 뷰포트에 가까워질 때만 물 주는 리씨 로드 (첫 화면 전송량 절감) */
+(function(){
+  var imgs = Array.prototype.slice.call(document.querySelectorAll('img.rissi-watering-img[data-src]'));
+  if (!imgs.length) return;
+  function loadImg(img){ if (img.getAttribute('src')) return; img.src = img.getAttribute('data-src'); }
+  if ('IntersectionObserver' in window) {
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(e){ if (e.isIntersecting) { loadImg(e.target); io.unobserve(e.target); } });
+    }, { rootMargin: '400px 0px' });
+    imgs.forEach(function(img){ io.observe(img); });
+  } else {
+    imgs.forEach(loadImg);
+  }
 })();
 </script>
 </body>
