@@ -939,7 +939,7 @@ button{font-family:inherit;}
               <svg width="17" height="17" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
             </button>
             <p class="form-status" id="form-status" role="status" aria-live="polite"></p>
-            <p class="form-note">작성 후 제출하시면 바로 접수됩니다. 영업일 기준 1일 안에 연락드립니다. 급하시면 010-6272-5426 으로 연락 주세요.</p>
+            <p class="form-note">정상 접수 시 완료 화면이 표시됩니다. 영업일 기준 1일 안에 연락드립니다. 급하시면 010-6272-5426 으로 연락 주세요.</p>
           </form>
         </div>
 
@@ -1025,8 +1025,9 @@ button{font-family:inherit;}
         <svg width="17" height="17" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
       </a>
       <button class="btn btn--ghost btn--block" type="button" id="done-copy">내용 복사</button>
+      <a class="btn btn--ghost btn--block" href="tel:01062725426">전화 문의</a>
     </div>
-    <p class="modal-hint" id="done-hint" aria-live="polite" hidden>메일 앱이 열리지 않으면 ‘내용 복사’로 문자·카톡에 붙여 넣어 보내 주세요.</p>
+    <p class="modal-hint" id="done-hint" aria-live="polite" hidden>메일 앱이 열리지 않으면 ‘내용 복사’를 눌러 010-6272-5426으로 문자 보내 주세요.</p>
     <button class="modal-close" type="button" id="done-close">닫기</button>
   </div>
 </div>
@@ -1065,7 +1066,7 @@ button{font-family:inherit;}
 
   /* 접수 메일을 받는 주소 (FormSubmit AJAX 엔드포인트) */
   var ENDPOINT = 'https://formsubmit.co/ajax/lianblogmarketing@gmail.com';
-  var SEND_TIMEOUT_MS = 60000;
+  var SEND_TIMEOUT_MS = 20000;
 
   var rules = [
     { id: 'f-hospital', err: 'e-hospital', test: function (v) { return v.trim().length > 0; } },
@@ -1104,8 +1105,8 @@ button{font-family:inherit;}
       fallbackEl.hidden = true;
       hintEl.hidden = true;
     } else {
-      titleEl.textContent = '전송이 되지 않았습니다';
-      descEl.innerHTML = '잠시 후 다시 시도하시거나, 아래 버튼으로 <b>메일·문자로 보내</b> 주세요.<br>작성하신 내용은 그대로 두었습니다.';
+      titleEl.textContent = '신청 접수를 확인하지 못했습니다';
+      descEl.innerHTML = '작성하신 내용은 그대로 두었습니다. 아래 버튼으로 <b>메일을 작성해 직접 발송</b>하시거나, 내용을 복사해 문자로 보내 주세요.';
       fallbackEl.hidden = false;
       hintEl.hidden = false;
     }
@@ -1234,15 +1235,15 @@ button{font-family:inherit;}
     var ctrl = (typeof AbortController === 'function') ? new AbortController() : null;
     var timer = ctrl ? window.setTimeout(function () { ctrl.abort(); }, SEND_TIMEOUT_MS) : null;
     var opts = {
-      method: 'POST', mode: 'no-cors',
-      headers: { 'Accept': 'application/json' },
-      body: new URLSearchParams(buildPayload(d))
+      method: 'POST', mode: 'cors',
+      headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+      body: JSON.stringify(buildPayload(d))
     };
     if (ctrl) { opts.signal = ctrl.signal; }
 
     return fetch(ENDPOINT, opts).then(function (res) {
       if (timer) { window.clearTimeout(timer); }
-      if (res.type === 'opaque') { return { success: 'true' }; } if (!res.ok) { throw new Error('HTTP ' + res.status); }
+      if (!res.ok) { throw new Error('HTTP ' + res.status); }
       return res.json();
     }).then(function (json) {
       if (!json || String(json.success) !== 'true') { throw new Error('전송이 확인되지 않았습니다.'); }

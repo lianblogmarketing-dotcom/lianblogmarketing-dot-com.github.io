@@ -2166,8 +2166,9 @@ html{background:#FAF9F6 !important;color-scheme:light only}
               <div class="form-fallback" id="c-fallback">
                 <a class="btn btn-navy btn-sm" id="c-mailto" href="mailto:lianblogmarketing@gmail.com">메일로 보내기</a>
                 <button class="btn btn-outline-navy btn-sm" type="button" id="c-copy">내용 복사</button>
+                <a class="btn btn-outline-navy btn-sm" href="tel:01062725426">전화 문의</a>
               </div>
-              <p class="form-note">작성 후 제출하시면 바로 접수됩니다. 급하시면 010-6272-5426 으로 연락 주세요.</p>
+              <p class="form-note">정상 접수 시 완료 화면이 표시됩니다. 급하시면 010-6272-5426 으로 연락 주세요.</p>
             </form>
 
             <div class="form-done" id="c-done" role="status" aria-live="polite" tabindex="-1">
@@ -2255,8 +2256,9 @@ html{background:#FAF9F6 !important;color-scheme:light only}
               <div class="form-fallback" id="l-fallback">
                 <a class="btn btn-navy btn-sm" id="l-mailto" href="mailto:lianblogmarketing@gmail.com">메일로 보내기</a>
                 <button class="btn btn-outline-navy btn-sm" type="button" id="l-copy">내용 복사</button>
+                <a class="btn btn-outline-navy btn-sm" href="tel:01062725426">전화 문의</a>
               </div>
-              <p class="form-note">작성 후 제출하시면 바로 접수됩니다. 급하시면 010-6272-5426 으로 연락 주세요.</p>
+              <p class="form-note">정상 접수 시 완료 화면이 표시됩니다. 급하시면 010-6272-5426 으로 연락 주세요.</p>
             </form>
 
             <div class="form-done" id="l-done" role="status" aria-live="polite" tabindex="-1">
@@ -2534,7 +2536,7 @@ html{background:#FAF9F6 !important;color-scheme:light only}
 
   /* ---------- 문의 폼: 검증 + FormSubmit AJAX + 메일 대체 (병원 마케팅 / AI 강의 공통) ---------- */
   var INQUIRY_ENDPOINT = 'https://formsubmit.co/ajax/lianblogmarketing@gmail.com';
-  var INQUIRY_TIMEOUT_MS = 60000;
+  var INQUIRY_TIMEOUT_MS = 20000;
   var INQUIRY_MAIL_TO = 'lianblogmarketing@gmail.com';
   var INQUIRY_PHONE_RE = /^0\d{1,2}-?\d{3,4}-?\d{4}$/;
 
@@ -2682,16 +2684,14 @@ html{background:#FAF9F6 !important;color-scheme:light only}
       var ctrl = (typeof AbortController === 'function') ? new AbortController() : null;
       var timer = ctrl ? window.setTimeout(function () { ctrl.abort(); }, INQUIRY_TIMEOUT_MS) : null;
       var opts = {
-        method: 'POST', mode: 'no-cors',
-        headers: { 'Accept': 'application/json' },
-        body: new URLSearchParams(buildPayload(d))
+        method: 'POST', mode: 'cors',
+        headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+        body: JSON.stringify(buildPayload(d))
       };
       if (ctrl) opts.signal = ctrl.signal;
 
       return fetch(INQUIRY_ENDPOINT, opts).then(function (res) {
         if (timer) window.clearTimeout(timer);
-        /* no-cors 요청은 응답 본문을 읽을 수 없어 opaque로 성공 처리한다 */
-        if (res.type === 'opaque') return { success: 'true' };
         if (!res.ok) throw new Error('HTTP ' + res.status);
         return res.json();
       }).then(function (json) {
@@ -2752,7 +2752,7 @@ html{background:#FAF9F6 !important;color-scheme:light only}
       }, function () {
         setSending(false);
         statusEl.classList.add('is-error');
-        statusEl.textContent = '문의 전송이 되지 않았습니다. 잠시 후 다시 시도하시거나, 아래 ‘메일로 보내기’ 또는 ‘내용 복사’로 보내 주세요.';
+        statusEl.textContent = '문의 접수를 확인하지 못했습니다. 작성 내용은 그대로 남아 있습니다. 아래 ‘메일로 보내기’로 메일 앱에서 발송을 완료하시거나, 내용을 복사해 문자로 보내 주세요.';
         fallbackEl.classList.add('is-open');
       });
     });
