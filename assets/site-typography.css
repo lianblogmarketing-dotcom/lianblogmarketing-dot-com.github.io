@@ -1,0 +1,50 @@
+/* Lian site typography — local Naver NanumSquareRound fonts (OFL-1.1).
+   Two original weights keep body copy gentle and headings clear. */
+@font-face {
+  font-family: 'NanumSquareRound';
+  src: url('/assets/fonts/NanumSquareRoundR.woff2') format('woff2');
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'NanumSquareRound';
+  src: url('/assets/fonts/NanumSquareRoundB.woff2') format('woff2');
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+}
+:root {
+  --font: 'NanumSquareRound', '나눔스퀘어라운드', 'Apple SD Gothic Neo', 'Malgun Gothic', 'Noto Sans KR', sans-serif;
+  --serif: var(--font);
+}
+body {
+  font-family: var(--font);
+  font-weight: 400;
+  line-height: 1.76;
+  letter-spacing: -0.005em;
+}
+h1, h2, h3, h4,
+.hero h1, .section h2, .sec-head h2, .post-hero h1,
+.post-content > h2, .post-content > h3, .h2, .problem-quote,
+.story-quote, .feature h3, .cta h2, .sample-head h3,
+.sample-title, .perspective-copy .perspective-question {
+  font-weight: 700;
+  line-height: 1.36;
+  letter-spacing: -0.018em;
+}
+.post-content {
+  font-weight: 400;
+  line-height: 1.85;
+  letter-spacing: 0;
+}
+button, input, select, textarea { font-family: inherit; }
+.btn, .header-cta, .inquiry-tab { line-height: 1.35; }
+@media (max-width: 740px) {
+  .btn, .header-cta, .nav a {
+    white-space: normal;
+    max-width: 100%;
+    overflow-wrap: anywhere;
+    word-break: keep-all;
+  }
+}

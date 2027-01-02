@@ -334,7 +334,7 @@ ul.check{display:flex;flex-direction:column;gap:9px;margin:12px 0 22px;}
 ul.check li{position:relative;padding-left:30px;line-height:1.68;}
 ul.check li::before{
   content:"✓";position:absolute;left:0;top:.14em;width:20px;height:20px;border-radius:50%;
-  background:var(--lav);color:var(--accent-deep);font-size:12px;font-weight:800;line-height:20px;text-align:center;
+  background:var(--lav);color:var(--accent-deep);font-size:12px;font-weight:700;line-height:20px;text-align:center;
 }
 
 ol.steps{display:flex;flex-direction:column;gap:12px;margin:12px 0 22px;counter-reset:step;}
